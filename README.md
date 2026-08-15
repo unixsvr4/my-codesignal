@@ -15,12 +15,14 @@ Sources and full research trail: see [`RESEARCH.md`](RESEARCH.md).
 
 | Q | Difficulty | Typical topic | Target time | Points if skipped |
 |---|-----------|----------------|-------------|--------------------|
-| 1 | Easy (warm-up) | Loops, basic string/array manipulation | 5–10 min | Costly — must be 100% and fast |
-| 2 | Easy–Medium | Hash maps, two pointers, sliding window | 15–20 min | Costly — should be full solve |
-| 3 | Medium | 2D matrix / grid traversal / graph (BFS/DFS) | 20–25 min | Partial credit matters — get *something* passing |
-| 4 | Medium–Hard | Hashmap-optimization, DP, or harder graph | remaining time | Partial credit now counts (2026 scoring update) — a partial/TLE solution is worth submitting |
+| 1 | Easy (warm-up) | Loops, basic string/array manipulation | ≤ 8 min | Costly — must be 100% and fast |
+| 2 | Easy–Medium | Hash maps, two pointers, sliding window | ≤ 15 min | Costly — should be full solve |
+| 3 | Medium | 2D matrix / grid traversal / graph (BFS/DFS) | ≤ 20 min | Partial credit matters — get *something* passing |
+| 4 | Medium–Hard | Hashmap-optimization, DP, or harder graph | ≤ 22 min (remaining) | Partial credit now counts (2026 scoring update) — a partial/TLE solution is worth submitting |
 
 CodeSignal now reports per-category proficiency (Developing / Intermediate / Advanced / Expert), not just a single number — so a clean sweep of Q1–Q3 plus a partial, *compiling* Q4 beats a messy attempt at all four.
+
+**Pace target: ~15 minutes per question on average.** 8+15+20+22 = 65 minutes, leaving the standing 5-minute review buffer (see protocol below) inside the 70-minute window — this is deliberately tighter than a naive 17.5 min/question split, because Q1 should be reflexive (not 17 minutes) and that saved time gets reinvested into Q3/Q4 where it's actually needed. Hitting this pace depends on not hand-rolling boilerplate Python you don't need to — see the Python Speed Toolkit below.
 
 **Golden rule for this whole plan:** speed and correctness on Q1–Q2 buys you the time budget to fight for partial credit on Q3–Q4. Never let a hard problem eat into Q1/Q2 time.
 
@@ -62,6 +64,7 @@ Per-day links are inlined below (look for **Watch:** under each day). Quick refe
 
 | Channel/Course | Best for | Format |
 |---|---|---|
+| [NeetCode — Python for Coding Interviews](https://www.youtube.com/watch?v=0K_eZGS5NsU) | `defaultdict`/`Counter`/`deque`/`heapq`/`itertools` speed — watch before everything else | Free YouTube, single video, see Python Speed Toolkit section below |
 | [NeetCode](https://www.youtube.com/@NeetCode) | Arrays/hashing, Two Sum family, grid-BFS | Free YouTube, Python-first, per-problem videos |
 | [takeUforward (Striver)](https://www.youtube.com/@takeUforward) | Sliding window/two pointers, stack/queue | Free YouTube, structured lecture-numbered playlists |
 | [Abdul Bari](https://www.youtube.com/@abdul_bari) | Graph theory fundamentals (BFS/DFS concepts) | Free YouTube, language-agnostic theory |
@@ -78,11 +81,34 @@ Full sourcing and rationale for every pick above: `RESEARCH.md` §4.
 
 ---
 
+## Python Speed Toolkit (watch this first, before Day 1)
+
+**Watch:** [NeetCode — Python for Coding Interviews: Everything You Need to Know](https://www.youtube.com/watch?v=0K_eZGS5NsU). This is the one video in the whole plan to front-load before anything else — the ~15-min/question pace above is only achievable if you're not hand-rolling code Python already gives you for free. Every minute spent manually writing what `Counter` or `defaultdict` does for you is a minute stolen from Q3/Q4.
+
+Cheat-sheet version, so it's in this file even without rewatching:
+
+| Instead of… | Use… | Why it's faster under a clock |
+|---|---|---|
+| `if key not in d: d[key] = 0` then `d[key] += 1` | `from collections import defaultdict; d = defaultdict(int); d[key] += 1` | No existence check, no KeyError, one line instead of three |
+| Manually counting frequencies in a loop | `from collections import Counter; Counter(items)` — supports `.most_common(k)` directly | Turns a whole frequency-counting block into one line, and `most_common` replaces a manual sort-by-frequency |
+| `list.pop(0)` for a queue | `from collections import deque; q = deque(); q.popleft()` | `list.pop(0)` is O(n); `deque` is O(1) — the difference between passing and TLE-ing a BFS question |
+| Hand-written min-heap / manually re-sorting for "top k" | `import heapq; heapq.heappush/heappop`, or `heapq.nlargest(k, data)` / `heapq.nsmallest(k, data)` | Direct top-k without writing or maintaining a heap by hand |
+| Nested loops to find pairs/products across sequences | `import itertools; itertools.product(...)`, `itertools.combinations(...)` | Replaces manual nested-loop boilerplate with a single readable call |
+| String concatenation in a loop (`result += s`) | Build a list, then `''.join(list_of_parts)` | O(n) instead of O(n²) — a real TLE trap, not just style |
+| `sorted(data)` then manually reading off min/max/comparisons | `sorted(data, key=lambda x: (...))` with a tuple key, or `min()`/`max()` with `key=` | One sort call handles multi-criteria ordering instead of a custom comparator loop |
+| Manual index-tracking in a `for i in range(len(x))` loop when you need both index and value | `for i, val in enumerate(x):` | Fewer bugs, faster to type, same speed |
+| Reading input with repeated `input()` calls and manual splitting/casting | `nums = list(map(int, input().split()))` | One line instead of a manual parse loop — matters when I/O boilerplate eats into your time-box |
+| `set(list1) & set(list2)` written out as a manual loop-and-check | Just use `&` (intersection), `|` (union), `-` (difference) directly on `set` objects | Set algebra operators replace manual membership-loop code entirely |
+
+None of this changes *what* algorithm you use — it only cuts the minutes spent typing boilerplate the standard library already solved. That reclaimed time is what makes the ≤8/≤15/≤20/≤22 time-boxes above realistic instead of aspirational.
+
+---
+
 ## Standing Time-Management Protocol (use every timed rep, every day)
 
 1. **First 3 minutes:** read all 4 prompts once, note which look like straight implementation (Q1/Q2 territory) vs. which need a real algorithm (Q3/Q4). Do NOT start coding yet.
 2. **Attack in perceived-difficulty order, not printed order.** If Q2 reads easier than Q1 for you, do it first — CodeSignal doesn't penalize order.
-3. **Hard time-box:** Q1 ≤ 10 min, Q2 ≤ 20 min, Q3 ≤ 25 min, remaining ≤ 15 min on Q4. Set a phone timer per question — do not trust the on-screen clock alone.
+3. **Hard time-box:** Q1 ≤ 8 min, Q2 ≤ 15 min, Q3 ≤ 20 min, Q4 gets whatever's left (≈22 min if the first three held). That's a ~15-minute-per-question average, front-loaded so Q1's easy minutes get banked for Q3/Q4. Set a phone timer per question — do not trust the on-screen clock alone.
 4. **Submit early, submit often.** CodeSignal keeps your best submission per question — get a brute-force/partial solution submitted on Q3/Q4 within the first 10 minutes of working that question, *then* optimize. Never leave a question with zero submission.
 5. **If truly stuck at the time-box limit:** write the brute-force version even if it's O(n²)/TLE-risk, submit it, and move on. A submitted O(n²) beats an unsubmitted O(n).
 6. **Last 5 minutes of the exam:** stop writing new code. Re-read Q1/Q2 for off-by-one and edge cases (empty input, single element, duplicates) — these are the cheapest points on the board.
@@ -94,7 +120,7 @@ Full sourcing and rationale for every pick above: `RESEARCH.md` §4.
 ### Day 1 — Sat 2026-08-15: Format Recon + Arrays Fundamentals
 **Concepts:** GCA rules/UI (no external IDE, per-question timer discipline), array traversal, prefix sums, in-place mutation, two-pointer basics.
 
-**Watch:** [NeetCode 150 Ep.1: Arrays & Hashing Explained](https://www.youtube.com/watch?v=IiDuXLqV6e4) (~2 hrs — covers prefix sums, two-pointer basics, and hashing foundations in one sitting) + [takeUforward L1: Introduction to Sliding Window and 2 Pointers — Templates & Patterns](https://www.youtube.com/watch?v=9kdHxplyl5I) (short, sets up the two-pointer template used in Practice 2).
+**Watch:** Start with the [Python Speed Toolkit](#python-speed-toolkit-watch-this-first-before-day-1) video above if you haven't yet — everything else this week goes faster once `defaultdict`/`Counter`/`deque`/`heapq` are reflexive. Then [NeetCode 150 Ep.1: Arrays & Hashing Explained](https://www.youtube.com/watch?v=IiDuXLqV6e4) (~2 hrs — covers prefix sums, two-pointer basics, and hashing foundations in one sitting) + [takeUforward L1: Introduction to Sliding Window and 2 Pointers — Templates & Patterns](https://www.youtube.com/watch?v=9kdHxplyl5I) (short, sets up the two-pointer template used in Practice 2).
 
 **Practice 1 — Running Sum / Prefix Sum**
 Pattern: precompute cumulative sums so range-sum queries are O(1) instead of O(n) each.
