@@ -65,6 +65,7 @@ Per-day links are inlined below (look for **Watch:** under each day). Quick refe
 | Channel/Course | Best for | Format |
 |---|---|---|
 | [NeetCode — Python for Coding Interviews](https://www.youtube.com/watch?v=0K_eZGS5NsU) | `defaultdict`/`Counter`/`deque`/`heapq`/`itertools` speed — watch before everything else | Free YouTube, single video, see Python Speed Toolkit section below |
+| [Tech With Tim — 10 Python One-Liners](https://www.youtube.com/watch?v=rmenKCClYUs) | Compact, efficient one-liner idioms | Free YouTube, short, single video |
 | [NeetCode](https://www.youtube.com/@NeetCode) | Arrays/hashing, Two Sum family, grid-BFS | Free YouTube, Python-first, per-problem videos |
 | [takeUforward (Striver)](https://www.youtube.com/@takeUforward) | Sliding window/two pointers, stack/queue | Free YouTube, structured lecture-numbered playlists |
 | [Abdul Bari](https://www.youtube.com/@abdul_bari) | Graph theory fundamentals (BFS/DFS concepts) | Free YouTube, language-agnostic theory |
@@ -83,7 +84,7 @@ Full sourcing and rationale for every pick above: `RESEARCH.md` §4.
 
 ## Python Speed Toolkit (watch this first, before Day 1)
 
-**Watch:** [NeetCode — Python for Coding Interviews: Everything You Need to Know](https://www.youtube.com/watch?v=0K_eZGS5NsU). This is the one video in the whole plan to front-load before anything else — the ~15-min/question pace above is only achievable if you're not hand-rolling code Python already gives you for free. Every minute spent manually writing what `Counter` or `defaultdict` does for you is a minute stolen from Q3/Q4.
+**Watch:** [NeetCode — Python for Coding Interviews: Everything You Need to Know](https://www.youtube.com/watch?v=0K_eZGS5NsU) + [Tech With Tim — 10 Python One-Liners](https://www.youtube.com/watch?v=rmenKCClYUs) (short, Feb 2026 — ten small Python snippets for writing more efficient code faster). These are the two videos in the whole plan to front-load before anything else — the ~15-min/question pace above is only achievable if you're not hand-rolling code Python already gives you for free. Every minute spent manually writing what `Counter` or `defaultdict` does for you is a minute stolen from Q3/Q4.
 
 Cheat-sheet version, so it's in this file even without rewatching:
 
