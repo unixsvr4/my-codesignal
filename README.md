@@ -2,10 +2,12 @@
 
 **Role:** Lead Software Engineer, DevOps (Capital One) — see `job_desc_capitalone_lead.txt` in the parent repo
 **Language:** Python 3
-**Window:** 2026-08-15 → 2026-08-23 (9 days)
-**Format:** General Coding Assessment (GCA) — 70 minutes, 4 questions, all visible at once, any order, resubmit allowed (highest score kept), browser-only editor (no external IDE)
+**Window:** Sat 2026-08-15 → Sun 2026-08-23 (9 days). **Hard deadline: assessment must be completed before 2026-08-24** (per Capital One's invite email — see Logistics section below).
+**Format:** General Coding Assessment (GCA) — 70 minutes, 4 questions, all visible at once, any order, resubmit allowed (highest score kept), browser-only editor (no external IDE). **Digitally proctored**: camera, microphone, and full-screen share required for the entire session, plus a government-ID check. One sitting only, no pausing.
 
 Sources and full research trail: see [`RESEARCH.md`](RESEARCH.md).
+
+> Corrected 2026-08-15: the original draft of this plan mislabeled every weekday (it had Aug 15 as "Monday" — it's actually a Saturday). All day headers below are now verified against the real 2026 calendar. Deadline and proctoring details below are taken directly from Capital One's assessment-invite email, not inferred.
 
 ---
 
@@ -24,6 +26,36 @@ CodeSignal now reports per-category proficiency (Developing / Intermediate / Adv
 
 ---
 
+## Proctoring & Logistics (from Capital One's invite email)
+
+- **Deadline:** assessment must be completed before **2026-08-24**. Given the email's own warning that some firewalled campus/office WiFi blocks the assessment site, **do not wait until the last possible hour** — plan to actually sit the test by end of Day 8 (Sat 08-22) or first thing Day 9 (Sun 08-23), leaving the rest of Day 9 / early Aug 24 as a technical-failure buffer, not part of the plan.
+- **Fully digitally proctored:** camera, microphone, and **entire-screen share** (not just the browser tab — switching tabs/apps during the real test is visible in the recording) for the whole 70 minutes.
+- **Identity check:** a face photo plus a government-issued photo ID (name + photo must be legible) is required before the timer starts. The 70-minute timer only begins *after* all setup/verification steps are complete — don't count setup time against your 70 minutes.
+- **One sitting, no pausing** once started.
+- **Hardware/software requirements:** a computer (no mobile devices), Chrome or Firefox up to date, ≥500 kb/s down/up internet, working webcam + mic, screen-share capability.
+- **Account:** the CodeSignal account must use the *same email address* used on the Capital One application.
+- **Explicitly prohibited during the real assessment:** "unauthorized resources, including generative AI or external assistance" — this restriction applies to the graded 70-minute session itself, not to this prep work. Close every AI tool, side monitor with notes, and extra browser tab before starting the real thing.
+- **Environment:** a private room, nobody else entering the camera frame, notifications silenced.
+
+---
+
+## Officially-Confirmed Question Patterns (from CodeSignal's own examples + Capital One candidate reports)
+
+CodeSignal's own engineering blog publishes real example questions **explicitly labeled by slot**, which sharpens the generic "Q1 easy → Q4 hard" guidance above into concrete patterns:
+
+| Slot | Confirmed pattern (CodeSignal's own published example) | Maps to plan day |
+|---|---|---|
+| Q1 | Array manipulation with a fixed local-window transform (e.g. `b[i] = a[i-1] + a[i] + a[i+1]` for every index, out-of-bounds treated as 0) — the skill being tested is **boundary/edge-case handling**, not algorithmic difficulty | Day 1 |
+| Q2 | String pattern matching — locate substrings matching a structural pattern (e.g. vowel/consonant shape) within a larger string | Day 2 |
+| Q3 | **2D grid simulation with collision detection** — a Tetris-style "drop a shape onto a grid, detect collisions, clear complete rows" problem. This is matrix traversal *and* simulation combined, not a pure graph/BFS problem, though grid-BFS (e.g. shortest path through a maze) is reported as an alternate Q3 by other candidates | Day 5 + Day 7 (matrix day and simulation day both feed this) |
+| Q4 | Hashmap/lookup-table optimization — e.g. count index pairs `(i, j)` where `nums[i] + nums[j]` equals a power of 2 (same "precompute a target set, single pass" shape as Two Sum, generalized) | Day 4 |
+
+Independently, a Capital One–specific prep source lists these recurring problem types reported by candidates for this exact company track (treat as directional, not official — no primary Capital One source publishes its question bank): neighbor-sum array transform, group anagrams, largest rectangle in histogram (stack), shortest path in a binary maze (grid BFS), valid parentheses (stack), coin change (DP), level-order tree BFS, max-sum sliding window of fixed size k, two-pointer pair-sum on a sorted array, and most-frequent-character frequency analysis (hashmap). Two new problem types not otherwise in this plan — **valid parentheses (stack)** and **coin change (minimum-coins DP)** — are added as extra drills on Day 8's weak-area session below, since a stack or a basic 1D DP problem could plausibly appear as an alternate Q2/Q3/Q4 shape.
+
+Full sourcing for this table: see `RESEARCH.md` §3.
+
+---
+
 ## Standing Time-Management Protocol (use every timed rep, every day)
 
 1. **First 3 minutes:** read all 4 prompts once, note which look like straight implementation (Q1/Q2 territory) vs. which need a real algorithm (Q3/Q4). Do NOT start coding yet.
@@ -37,7 +69,7 @@ CodeSignal now reports per-category proficiency (Developing / Intermediate / Adv
 
 ## Day-by-Day Schedule
 
-### Day 1 — Mon 2026-08-15: Format Recon + Arrays Fundamentals
+### Day 1 — Sat 2026-08-15: Format Recon + Arrays Fundamentals
 **Concepts:** GCA rules/UI (no external IDE, per-question timer discipline), array traversal, prefix sums, in-place mutation, two-pointer basics.
 
 **Practice 1 — Running Sum / Prefix Sum**
@@ -67,13 +99,25 @@ def dedupe_sorted(nums):
     return slow + 1  # new length
 ```
 
+**Bonus — confirmed Q1 pattern (local-window array transform):** CodeSignal's own published example question is exactly this shape — for every index, combine a fixed set of neighboring values, treating out-of-bounds as 0. The whole test is whether you handle the edges cleanly without a crash.
+```python
+def neighbor_sum(a):
+    n = len(a)
+    b = [0] * n
+    for i in range(n):
+        left = a[i - 1] if i - 1 >= 0 else 0
+        right = a[i + 1] if i + 1 < n else 0
+        b[i] = left + a[i] + right
+    return b
+```
+
 **Time management:** Do one cold, untimed problem to shake off rust, then redo both with a 10-minute cap each.
 
 **DevOps-flavored hygiene:** Practice reading input the way GCA gives it — a flat list/string, not a file. Get comfortable with `input()`/`sys.stdin` parsing so you never burn time on I/O plumbing during the real test. Prefer in-place mutation and O(1) extra memory where possible — the assessment environment has real memory/time limits, same instinct as tuning a log-processing script.
 
 ---
 
-### Day 2 — Tue 2026-08-16: Strings
+### Day 2 — Sun 2026-08-16: Strings
 **Concepts:** sliding window, character frequency counting, string-to-string comparison (anagrams), building strings efficiently (avoid O(n²) concatenation).
 
 **Practice 1 — Longest Substring Without Repeating Characters**
@@ -103,13 +147,27 @@ def group_anagrams(words):
     return list(groups.values())
 ```
 
+**Bonus — confirmed Q2 pattern (structural substring matching):** CodeSignal's own example has this shape — scan a string for substrings matching a structural pattern (their example: a specific vowel/consonant shape), not an exact-text match. Sliding window + a per-character classifier function is the go-to.
+```python
+def is_vowel(ch):
+    return ch.lower() in "aeiou"
+
+def count_matching_windows(s, pattern_len, shape_fn):
+    # shape_fn(window) -> bool, e.g. "first char vowel, rest consonant"
+    count = 0
+    for i in range(len(s) - pattern_len + 1):
+        if shape_fn(s[i:i + pattern_len]):
+            count += 1
+    return count
+```
+
 **Time management:** Q1-difficulty string problems (reverse, palindrome check) should take under 5 minutes flat — drill until they're reflexive, not reasoned-through.
 
 **DevOps-flavored hygiene:** Build strings with `''.join(list_of_parts)`, never `+=` in a loop — O(n²) string concatenation is a real production anti-pattern and a real GCA TLE trap on log-line-building questions.
 
 ---
 
-### Day 3 — Wed 2026-08-17: Hash Maps I (Counting & Lookup)
+### Day 3 — Mon 2026-08-17: Hash Maps I (Counting & Lookup)
 **Concepts:** frequency dictionaries, complement lookups (two-sum family), `Counter`, `defaultdict`, using a set for O(1) membership.
 
 **Practice 1 — Two Sum**
@@ -142,7 +200,7 @@ def top_k_frequent(nums, k):
 
 ---
 
-### Day 4 — Thu 2026-08-18: Hash Maps II — The Q4 Optimization Pattern
+### Day 4 — Tue 2026-08-18: Hash Maps II — The Q4 Optimization Pattern
 **Concepts:** turning an O(n²) brute-force pairwise/subarray scan into O(n) with a hashmap of running state (running sum → count, or running XOR, or seen-prefix). This is the exact shape Capital One's Q4 tends to take.
 
 **Practice 1 — Subarray Sum Equals K**
@@ -177,13 +235,29 @@ def longest_consecutive(nums):
     return best
 ```
 
+**Bonus — confirmed Q4 pattern (pairs summing to a power of 2):** CodeSignal's own example is a Two-Sum generalization: count index pairs `(i, j)`, `i <= j`, where `nums[i] + nums[j]` equals *any* power of 2 — precompute the small set of reachable powers of 2, then for each number look up how many prior numbers complete it for each power.
+```python
+from collections import defaultdict
+
+def count_power_of_two_pairs(nums):
+    max_sum = 2 * max(nums, default=0)
+    powers = [1 << k for k in range(max_sum.bit_length() + 1)]
+    seen = defaultdict(int)
+    count = 0
+    for n in nums:
+        for p in powers:
+            count += seen[p - n]
+        seen[n] += 1
+    return count
+```
+
 **Time management:** This is your hardest-pattern day — budget 25 minutes per problem including a first wrong/brute-force attempt. The goal isn't speed yet, it's recognizing "O(n²) pairwise/subarray scan → can a hashmap remember something to make this one pass?"
 
 **DevOps-flavored hygiene:** Same pattern as "how many time windows had cumulative error count exceeding threshold X" — a running-total + hashmap is the standard efficient way to scan a metrics/log stream once instead of re-summing windows repeatedly.
 
 ---
 
-### Day 5 — Fri 2026-08-19: 2D Matrices
+### Day 5 — Wed 2026-08-19: 2D Matrices
 **Concepts:** row/col traversal, in-place transform (rotate/transpose), boundary tracking (spiral), matrix-as-grid setup for tomorrow's graph work.
 
 **Practice 1 — Rotate Image (In-Place 90°)**
@@ -225,7 +299,7 @@ def spiral_order(matrix):
 
 ---
 
-### Day 6 — Sat 2026-08-20: Graphs — BFS/DFS on Grids
+### Day 6 — Thu 2026-08-20: Graphs — BFS/DFS on Grids
 **Concepts:** grid-as-graph (each cell is a node, 4-directional edges), BFS for shortest path / levels, DFS or flood-fill for connected components, visited-set discipline.
 
 **Practice 1 — Number of Islands (Connected Components)**
@@ -288,7 +362,7 @@ def shortest_path(grid):
 
 ---
 
-### Day 7 — Sun 2026-08-21: Simulation + Full Mock GCA #1
+### Day 7 — Fri 2026-08-21: Simulation + Full Mock GCA #1
 **Concepts:** simulation = literally executing the rules step by step (robot movement, game-of-life-style state updates, parsing-and-applying a sequence of instructions). No clever algorithm needed — the skill is precise, bug-free state management.
 
 **Practice 1 — Spiral/Robot Movement Simulation**
@@ -343,20 +417,60 @@ def game_of_life(board):
             board[r][c] = 1 if board[r][c] in (1, 3) else 0
 ```
 
-**Full Mock GCA #1 (today):** Pick 4 unseen problems (1 easy array/string, 1 easy-medium hashmap, 1 medium matrix/graph, 1 medium-hard hashmap or DP) from CodeSignal's practice arena or LeetCode. Set a real 70-minute timer, no notes, no pausing. Afterward, spend 20 minutes reviewing every wrong/slow answer and log it (see `progress-log.md`, created after today's mock).
+**Bonus — confirmed Q3 pattern (grid simulation with collision detection):** CodeSignal's own published example for this slot is a Tetris-style "drop a shape onto a grid, detect collisions against filled cells/walls, clear completed rows" problem — matrix traversal *and* simulation combined, not a pure BFS/graph problem (grid-BFS, as drilled Day 6, is the reported alternate shape for this slot). The core skill is per-step collision checking before committing a move.
+```python
+def can_place(grid, shape_cells, offset_r, offset_c):
+    rows, cols = len(grid), len(grid[0])
+    for dr, dc in shape_cells:
+        r, c = offset_r + dr, offset_c + dc
+        if not (0 <= r < rows and 0 <= c < cols) or grid[r][c] == 1:
+            return False  # out of bounds or collides with a filled cell
+    return True
+
+def clear_full_rows(grid):
+    cols = len(grid[0])
+    kept = [row for row in grid if not all(row)]
+    cleared = len(grid) - len(kept)
+    return [[0] * cols for _ in range(cleared)] + kept
+```
+
+**Full Mock GCA #1 (today):** Pick 4 unseen problems (1 easy array/string, 1 easy-medium hashmap, 1 medium matrix/graph/simulation, 1 medium-hard hashmap or DP) from CodeSignal's practice arena or LeetCode. Set a real 70-minute timer, no notes, no pausing. Afterward, spend 20 minutes reviewing every wrong/slow answer and log it (see `progress-log.md`, created after today's mock). **Logistics reminder:** the real proctored assessment must be completed before 2026-08-24 — plan to actually sit it by end of Day 8 or early Day 9, not on the deadline day itself (see Proctoring & Logistics above).
 
 **DevOps-flavored hygiene:** Simulation bugs are exactly production state-machine bugs (deploy pipeline stuck between states, rollout half-applied). Snapshot-then-apply (compute all changes from a consistent read, then write) is the same principle as atomic config rollout vs. read-modify-write races.
 
 ---
 
-### Day 8 — Mon 2026-08-22: Weak-Area Drills + Full Mock GCA #2
-**Concepts:** Whatever your Day 7 mock exposed as weakest — spend the first 90 minutes drilling *only* that category (re-read the relevant section above, do 2–3 fresh problems in it). Do not review everything evenly; concentrate force where the mock showed the gap.
+### Day 8 — Sat 2026-08-22: Weak-Area Drills + Stack/DP Coverage + Full Mock GCA #2
+**Concepts:** Whatever your Day 7 mock exposed as weakest — spend the first 60 minutes drilling *only* that category (re-read the relevant section above, do 2–3 fresh problems in it). Then 30 minutes covering two patterns not otherwise in this plan but reported as recurring in Capital One's candidate pool: **stack (balanced-brackets family)** and **basic 1D DP**. Do not review everything evenly; concentrate force where the mock showed the gap.
 
-**Practice 1 — Timed re-attempt of your Day-7 slowest problem**, cold, no notes, to confirm the pattern is now automatic.
+**Practice 1 — Valid Parentheses (stack)**
+Pattern: push opening brackets, on a closing bracket check the stack top matches; empty stack at the end = balanced.
+```python
+def is_valid(s):
+    pairs = {')': '(', ']': '[', '}': '{'}
+    stack = []
+    for ch in s:
+        if ch in "([{":
+            stack.append(ch)
+        elif ch in pairs:
+            if not stack or stack.pop() != pairs[ch]:
+                return False
+    return not stack
+```
 
-**Practice 2 — One fresh problem in your weakest category** (pull from CodeSignal's practice arena, filtered to that topic).
+**Practice 2 — Coin Change (min coins, 1D DP)**
+Pattern: `dp[amount]` = min coins to make `amount`, built bottom-up from `dp[0] = 0`.
+```python
+def coin_change(coins, amount):
+    dp = [0] + [float('inf')] * amount
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                dp[a] = min(dp[a], dp[a - c] + 1)
+    return dp[amount] if dp[amount] != float('inf') else -1
+```
 
-**Full Mock GCA #2 (today):** Same protocol as Day 7 — fresh 4 problems, real 70-minute timer. Compare your score/timing against Mock #1. You should be faster on Q1/Q2 and have a submitted (even if partial) Q4 this time.
+**Full Mock GCA #2 (today):** Same protocol as Day 7 — fresh 4 problems, real 70-minute timer. Compare your score/timing against Mock #1. You should be faster on Q1/Q2 and have a submitted (even if partial) Q4 this time. **If your schedule allows, this is the recommended day to sit the actual proctored assessment** — it leaves Day 9 and part of the deadline-day morning as a pure contingency buffer per the Logistics section above.
 
 **Time management:** By now the standing protocol (read-all-first, time-box per question, submit-early-then-optimize) should need zero conscious thought. If you're still deciding order or checking the clock every 2 minutes, that itself is the thing to fix today.
 
@@ -364,14 +478,22 @@ def game_of_life(board):
 
 ---
 
-### Day 9 — Tue 2026-08-23: Taper — Pattern Recall + Logistics
-**Concepts:** No new material. Today is spaced-repetition recall, not learning. Re-read your `progress-log.md` from Days 7–8, skim (don't re-solve) the code snippets in this file for every pattern, and verbally talk through each one's logic in under 60 seconds.
+### Day 9 — Sun 2026-08-23: Taper — Pattern Recall + Logistics (or Assessment Day if not yet taken)
+**Concepts:** No new material. Today is spaced-repetition recall, not learning. Re-read your `progress-log.md` from Days 7–8, skim (don't re-solve) the code snippets in this file for every pattern, and verbally talk through each one's logic in under 60 seconds. **This is also the last safe day to sit the actual assessment** — the hard deadline is before 2026-08-24, and Capital One's own email warns some networks block the assessment site, so don't push this to the literal last hour.
 
 **Practice 1 — Speed-drill:** Re-solve one Q1-tier problem (array/string) and one Q2-tier problem (hashmap) from scratch, both under a combined 15-minute cap, purely to confirm reflexes are sharp — not to learn anything new.
 
-**Practice 2 — Pattern flashcards:** For each of the 6 patterns covered this week (prefix sum, sliding window, hashmap-complement, hashmap-running-state, matrix traversal, BFS/DFS grid), write the one-sentence trigger ("seen X in the problem → reach for Y") from memory without looking.
+**Practice 2 — Pattern flashcards:** For each of the 8 patterns covered this week (prefix sum, sliding window, hashmap-complement, hashmap-running-state, matrix traversal, BFS/DFS grid, grid-simulation-with-collision, stack/DP), write the one-sentence trigger ("seen X in the problem → reach for Y") from memory without looking.
 
-**Time management:** Do a final dry run of the *environment*, not the algorithms: confirm browser/OS CodeSignal supports, close all other tabs/apps, silence notifications, test your webcam/mic if proctoring requires it, and confirm you know the exact start time and time zone.
+**Time management:** Do a final dry run of the *environment*, not the algorithms — this list is now taken directly from Capital One's proctoring requirements, not generic advice:
+- Computer (not mobile), Chrome or Firefox updated, internet ≥500 kb/s down/up
+- Webcam and mic working, full-screen-share tested (proctoring captures the *entire* screen, not just the browser tab)
+- Government-issued photo ID on hand, legible, not expired
+- Private room, door closed, nobody will walk into frame, notifications silenced on every device
+- Close every AI tool, notes app, and extra browser tab/monitor before starting — generative AI and external assistance are explicitly prohibited during the graded session
+- CodeSignal account registered under the same email used on the Capital One application
+- Know the exact link (from the invite email — personal/single-use, don't forward it), and confirm you're not on a firewalled campus/office network that could block the assessment site
+- Remember the 70-minute timer starts only after ID/setup verification completes, so budget extra time before the "real" clock starts
 
 **DevOps-flavored hygiene:** Treat today like a pre-deploy checklist, not more dev work — verify the environment, don't ship new code. Get normal sleep; a rested Q1/Q2 is worth more than a marginal extra pattern crammed at 11pm.
 
@@ -389,6 +511,9 @@ def game_of_life(board):
 | "connected regions", "islands", "clusters" | DFS/BFS flood-fill, visited set |
 | "shortest path", "minimum steps", unweighted grid | BFS with a level/distance counter |
 | "simulate", "apply these instructions in order" | State machine: snapshot → apply → don't read stale-vs-fresh state incorrectly |
+| "drop/place a shape onto a grid", "collision", "clear a completed row/line" | Grid simulation: bounds+occupancy check before committing, then sweep full rows |
+| "balanced", "matching brackets/parentheses/tags" | Stack: push openers, pop-and-match on closers |
+| "minimum number of coins/steps to reach amount X" | 1D DP: build `dp[0..target]` bottom-up from a base case |
 
 ## Repo Contents
 

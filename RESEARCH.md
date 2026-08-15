@@ -1,6 +1,11 @@
 # Research Trail — Capital One CodeSignal GCA Prep
 
-Date compiled: 2026-08-15. This documents what was found, where, and why it shaped the 9-day plan in `README.md`.
+Date compiled: 2026-08-15, updated 2026-08-15 after receiving Capital One's actual assessment-invite email and doing a second research pass to narrow the 4 question types further. This documents what was found, where, and why it shaped the 9-day plan in `README.md`.
+
+## 0. Correction log
+
+- **Weekday labels were wrong in the first draft.** The plan originally labeled 2026-08-15 as "Monday." Verified via `python3 -c "import datetime; print(datetime.date(2026,8,15).strftime('%A'))"` → it's actually **Saturday**. All 9 day headers in `README.md` were corrected against the real calendar: Sat 08-15 through Sun 08-23.
+- **Deadline and proctoring details were previously generic/inferred; now sourced from Capital One's actual invite email** (received 2026-08-15, not a secondary source): assessment must be completed before **2026-08-24**; fully digitally proctored (camera, mic, entire-screen share); government photo ID required; one sitting, no pausing; computer only (no mobile); Chrome/Firefox current; ≥500 kb/s internet; CodeSignal account must match the application email; generative AI / external assistance explicitly prohibited during the graded session (not during prep).
 
 ## 1. What the GCA actually is
 
@@ -42,7 +47,28 @@ Sources:
 - [Top 10 Capital One CodeSignal Questions You Should Prepare For in 2026 - FinalRoundAI](https://www.finalroundai.com/blog/top-10-capital-one-code-signal-questions-you-should-prepare-for)
 - [9+ Tips: Capital One Software Engineer Interview Guide](https://ddg.wcroc.umn.edu/?p=41478)
 
-## 3. Best video/course resources found
+## 3. Deep-dive: narrowing the 4 question types
+
+The user's premise — that with deeper research the 4 question types can be narrowed further than generic "easy/medium/hard" labels — held up. Two sources moved this from generic to concrete:
+
+**3a. CodeSignal's own blog publishes real example questions labeled by slot.** This is the strongest primary-ish source found (CodeSignal itself, not a third-party prep site), from `codesignal.com/blog/example-codesignal-questions/`:
+
+| Slot | Example given | What it's actually testing |
+|---|---|---|
+| Q1 | Local-window array transform: `b[i] = a[i-1] + a[i] + a[i+1]` for every index, with out-of-bounds treated as 0 | Clean boundary/edge-case handling under a trivial algorithm — described directly as testing "core programming skills," not cleverness |
+| Q2 | Find substrings of a larger string matching a structural pattern (their example: a vowel/consonant shape) | String scanning + a classifier predicate, not exact string matching |
+| Q3 | Tetris-style falling-shape simulation on a 2D grid: collision detection against filled cells/walls, then clearing completed rows | Matrix traversal *and* simulation combined — this is a materially different shape than pure grid-BFS (which other sources report as an *alternate* Q3), so the plan drills both |
+| Q4 | Count index pairs `(i, j)`, `i ≤ j`, where `nums[i] + nums[j]` is a power of 2 | Hashmap/lookup-table optimization — structurally a generalized Two Sum (multiple valid targets instead of one) |
+
+This table is the single highest-value finding of this research pass: it turns "Q3 is medium, probably matrix or graph" into "Q3 is very plausibly a grid-simulation-with-collision problem specifically," which is a distinct-enough pattern that it earned its own bonus drill in the plan (Day 7) separate from pure matrix transforms (Day 5) and pure grid-BFS (Day 6).
+
+**3b. A Capital-One-specific (not generic-CodeSignal) prep source lists 10 recurring problem types** reported by candidates for this exact company's assessment track, from `finalroundai.com/blog/top-10-capital-one-code-signal-questions-you-should-prepare-for`: neighbor-sum array transform (matches 3a's Q1 example almost exactly — corroboration, not coincidence), group anagrams, largest rectangle in histogram (monotonic stack), shortest path in a binary maze (grid BFS), valid parentheses (stack), coin change (1D DP), level-order binary tree traversal (BFS), maximum-sum sliding window of fixed size k, two-pointer pair-sum on a sorted array, and most-frequent-character frequency analysis (hashmap).
+
+This is a secondary/aggregator source (a paid interview-prep company, not Capital One or CodeSignal directly), so it's treated as **directional signal, not confirmed fact** — no primary source publishes Capital One's actual question bank, and question banks are known to rotate. But two data points stood out enough to add net-new drills to the plan: **stack (valid parentheses / bracket-matching family)** and **basic 1D DP (coin change)** don't appear anywhere in the original 6-pattern plan (arrays, strings, hashmaps ×2, matrices, graphs, simulation) and were reported independently in this list, so both were added as Day 8 weak-area drills — cheap insurance for two patterns the original plan had zero coverage of.
+
+**Net effect on the plan:** no day's core structure changed, but every day now has a "confirmed pattern" bonus drill wired to either 3a's official example or the general format research, and Day 8 gained two new problem types (stack, DP) it didn't have before.
+
+## 4. Best video/course resources found
 
 There is no dedicated, high-quality "CodeSignal GCA" video walkthrough series specifically — search results turned up mostly blog/SEO content (practicetestgeeks.com, lodely.com, allynerds.com, trycontrol.app, aceround.app) repeating the same format facts, plus one general-purpose YouTube overview:
 
@@ -57,15 +83,18 @@ There is no dedicated, high-quality "CodeSignal GCA" video walkthrough series sp
   - [NeetCode 150 full list](https://neetcode.io/practice/practice/neetcode150) — organized by topic in the exact order used in this plan (Arrays & Hashing → Two Pointers → Sliding Window → Binary Search → Graphs → DP).
 - **CodeSignal's own practice arena** (inside codesignal.com, login required) — several sources independently recommend doing **at least 3 full timed practice GCAs directly on CodeSignal's platform** before the real thing, since it's the only way to rehearse the actual editor/UI under time pressure. This is why Days 7 and 8 of the plan are full mocks pulled from CodeSignal's own arena where possible.
 
-## 4. How the research shaped the plan
+## 5. How the research shaped the plan
 
 - **Topic order** (Arrays → Strings → Hash Maps I/II → 2D Matrices → Graphs → Simulation) follows the NeetCode roadmap ordering, which is itself pattern-dependency-ordered (hashing underpins later graph/DP work), and matches the four focus areas the user specified.
 - **Two full 70-minute mocks (Days 7 and 8)** were added because every source independently stressed that *timed, environment-realistic rehearsal* — not just untimed problem-solving — is what actually moves GCA scores, and community advice explicitly recommends 3+ timed CodeSignal-platform mocks pre-test. Given the 9-day window, 2 full mocks (Day 7, Day 8) plus daily timed drills was the balance struck.
 - **"Always submit something on Q4"** is directly from the 2026 scoring-update finding (partial credit now counts) plus the Capital One Blind thread (TLE-but-logical Q4 attempt was reported sufficient to advance).
 - **Day 9 taper with no new material** reflects standard spaced-repetition/interview-prep best practice (confirmed across multiple prep-guide sources): cramming new patterns the day before underperforms consolidating what's already been drilled.
 - **DevOps-flavored framing** in each day (log/metric aggregation via hashmaps, service-dependency graphs via BFS/DFS, config-matrix bounds checking, deploy-rollout state machines via simulation, efficient I/O/string-building) was authored to bridge the generic DSA patterns to the Lead SWE DevOps JD's actual domain (`job_desc_capitalone_lead.txt`: Python scripting, distributed systems, Kubernetes/Terraform/AWS, build/deploy tooling) — not sourced externally, since no resource specifically targets DevOps-flavored CodeSignal prep.
+- **The Day 7/8 "confirmed pattern" bonus drills and the Day 8 stack/DP additions** come directly from §3 above — the deep-dive pass the user asked for turned four generic difficulty bands into four concrete, sourced problem shapes.
+- **Weekday labels and the deadline/proctoring section** were corrected/added directly from Capital One's actual invite email (received 2026-08-15) rather than inferred or left generic — see §0.
 
-## 5. Open questions / things to verify closer to test day
+## 6. Open questions / things to verify closer to test day
 
 - Exact scoring scale (200–600 vs 300–850) is unconfirmed — conflicting secondary sources, no primary CodeSignal documentation found stating the current scale definitively. Doesn't change prep strategy either way.
-- Whether Capital One's specific GCA instance is proctored (webcam/AI monitoring) wasn't confirmed in these sources — check the actual assessment invite email for proctoring requirements and add to the Day 9 logistics check.
+- ~~Whether Capital One's specific GCA instance is proctored~~ — **resolved**: confirmed digitally proctored (camera, mic, full-screen share, government ID) directly from the invite email; folded into `README.md`'s Proctoring & Logistics section and Day 9.
+- Capital One's actual question bank is not publicly documented anywhere found — §3's slot-mapping table is CodeSignal's own general examples (which may or may not be the literal questions Capital One's instance draws from) plus a third-party aggregator's candidate reports for this specific company. Treat the pattern *categories* as reliable, the exact example problems as illustrative rather than guaranteed to recur verbatim.
