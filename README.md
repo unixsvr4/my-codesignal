@@ -56,6 +56,28 @@ Full sourcing for this table: see `RESEARCH.md` §3.
 
 ---
 
+## Video & MOOC Resources
+
+Per-day links are inlined below (look for **Watch:** under each day). Quick reference:
+
+| Channel/Course | Best for | Format |
+|---|---|---|
+| [NeetCode](https://www.youtube.com/@NeetCode) | Arrays/hashing, Two Sum family, grid-BFS | Free YouTube, Python-first, per-problem videos |
+| [takeUforward (Striver)](https://www.youtube.com/@takeUforward) | Sliding window/two pointers, stack/queue | Free YouTube, structured lecture-numbered playlists |
+| [Abdul Bari](https://www.youtube.com/@abdul_bari) | Graph theory fundamentals (BFS/DFS concepts) | Free YouTube, language-agnostic theory |
+| [Back To Back SWE](https://www.youtube.com/c/BackToBackSWE) | Dynamic programming intuition | Free YouTube, slower-paced "why," not just code |
+
+**Two real gaps found, not papered over:** no dedicated video series exists for pure matrix-transform problems (Day 5) or for "simulation" as a pattern (Day 7) — those two days' Watch notes point to individual NeetCode videos instead of a playlist. There is also no dedicated CodeSignal-GCA-specific video course; generic pattern-based DSA content is the best available substitute, since GCA draws from the same problem-pattern space as standard interview prep.
+
+**MOOC options, for reference/backup only (not part of the core 9-day sprint — too time-heavy relative to the format):**
+- [freeCodeCamp — Data Structures and Algorithms in Python, Full Course for Beginners](https://www.youtube.com/playlist?list=PLZMhRXQu1Qu-hCM1eZOSu2KvtbOAWngQ8) (~13 hrs, Python-native) — best fit if a full weekend refresher is wanted instead of daily drip-feed; too long to insert into any single day of this plan.
+- [Princeton Algorithms Part I (Coursera, free)](https://www.coursera.org/learn/algorithms-part1) — rigorous, free, autograded, no certificate — but Java-based and structured for a multi-week pace, not a 9-day sprint. Good post-assessment deepening if there's a next round.
+- [MIT OCW 6.006 Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/) — full free lecture videos + problem sets, academic depth. Same caveat: reference material for later, not sprint material now.
+
+Full sourcing and rationale for every pick above: `RESEARCH.md` §4.
+
+---
+
 ## Standing Time-Management Protocol (use every timed rep, every day)
 
 1. **First 3 minutes:** read all 4 prompts once, note which look like straight implementation (Q1/Q2 territory) vs. which need a real algorithm (Q3/Q4). Do NOT start coding yet.
@@ -71,6 +93,8 @@ Full sourcing for this table: see `RESEARCH.md` §3.
 
 ### Day 1 — Sat 2026-08-15: Format Recon + Arrays Fundamentals
 **Concepts:** GCA rules/UI (no external IDE, per-question timer discipline), array traversal, prefix sums, in-place mutation, two-pointer basics.
+
+**Watch:** [NeetCode 150 Ep.1: Arrays & Hashing Explained](https://www.youtube.com/watch?v=IiDuXLqV6e4) (~2 hrs — covers prefix sums, two-pointer basics, and hashing foundations in one sitting) + [takeUforward L1: Introduction to Sliding Window and 2 Pointers — Templates & Patterns](https://www.youtube.com/watch?v=9kdHxplyl5I) (short, sets up the two-pointer template used in Practice 2).
 
 **Practice 1 — Running Sum / Prefix Sum**
 Pattern: precompute cumulative sums so range-sum queries are O(1) instead of O(n) each.
@@ -119,6 +143,8 @@ def neighbor_sum(a):
 
 ### Day 2 — Sun 2026-08-16: Strings
 **Concepts:** sliding window, character frequency counting, string-to-string comparison (anagrams), building strings efficiently (avoid O(n²) concatenation).
+
+**Watch:** takeUforward's "2 Pointers and Sliding Window" playlist, in this order — [L2: Maximum Points You Can Obtain from Cards](https://www.youtube.com/watch?v=pBWCOCS636U), [L5: Fruit Into Baskets](https://www.youtube.com/watch?v=e3bs0uA1NhQ), [L12: Minimum Window Substring](https://www.youtube.com/watch?v=WJaij9ffOIY). Deliberately progressive difficulty within one sitting — this is the strongest structured video ramp found for the sliding-window pattern specifically.
 
 **Practice 1 — Longest Substring Without Repeating Characters**
 Pattern: sliding window with a set/dict tracking the current window's contents.
@@ -170,6 +196,8 @@ def count_matching_windows(s, pattern_len, shape_fn):
 ### Day 3 — Mon 2026-08-17: Hash Maps I (Counting & Lookup)
 **Concepts:** frequency dictionaries, complement lookups (two-sum family), `Counter`, `defaultdict`, using a set for O(1) membership.
 
+**Watch:** [NeetCode 150 — Arrays & Hashing playlist](https://www.youtube.com/playlist?list=PL_97vI-C8EX87glwX2xcMfFZTCinDEm8n) — has a dedicated, Python-first video for both of today's problems (Two Sum, Top K Frequent Elements). Watch just those two videos rather than the whole playlist if short on time.
+
 **Practice 1 — Two Sum**
 Pattern: single pass, store `value -> index` seen so far, check for the complement before inserting.
 ```python
@@ -202,6 +230,8 @@ def top_k_frequent(nums, k):
 
 ### Day 4 — Tue 2026-08-18: Hash Maps II — The Q4 Optimization Pattern
 **Concepts:** turning an O(n²) brute-force pairwise/subarray scan into O(n) with a hashmap of running state (running sum → count, or running XOR, or seen-prefix). This is the exact shape Capital One's Q4 tends to take.
+
+**Watch:** Same [NeetCode Arrays & Hashing playlist](https://www.youtube.com/playlist?list=PL_97vI-C8EX87glwX2xcMfFZTCinDEm8n) as Day 3 — find the Subarray Sum Equals K and Longest Consecutive Sequence videos specifically. If the running-prefix-sum trick doesn't click from the video alone, the [Back To Back SWE](https://www.youtube.com/c/BackToBackSWE) channel is the recommended fallback — it's slower-paced and leans harder on *why* the trick works, not just the code.
 
 **Practice 1 — Subarray Sum Equals K**
 Pattern: running prefix sum + hashmap counting how many times each prefix sum has occurred.
@@ -260,6 +290,8 @@ def count_power_of_two_pairs(nums):
 ### Day 5 — Wed 2026-08-19: 2D Matrices
 **Concepts:** row/col traversal, in-place transform (rotate/transpose), boundary tracking (spiral), matrix-as-grid setup for tomorrow's graph work.
 
+**Watch:** No single strong playlist was found dedicated to matrix-only problems (this is the one gap in an otherwise well-covered video plan — see `RESEARCH.md` §4). Search "NeetCode Rotate Image" and "NeetCode Spiral Matrix" directly on YouTube — both exist as short, individual NeetCode videos, just not bundled into one playlist.
+
 **Practice 1 — Rotate Image (In-Place 90°)**
 Pattern: transpose then reverse each row (or reverse-then-transpose) — avoids allocating a second matrix.
 ```python
@@ -301,6 +333,8 @@ def spiral_order(matrix):
 
 ### Day 6 — Thu 2026-08-20: Graphs — BFS/DFS on Grids
 **Concepts:** grid-as-graph (each cell is a node, 4-directional edges), BFS for shortest path / levels, DFS or flood-fill for connected components, visited-set discipline.
+
+**Watch:** [Abdul Bari — Graph Traversals: BFS & DFS](https://www.youtube.com/watch?v=pcKY4hjDrxk) for the conceptual foundation first (language-agnostic, widely regarded as the clearest theory explanation available free) — then [NeetCode: Walls and Gates — Multi-Source BFS (LeetCode 286, Python)](https://www.youtube.com/watch?v=e69C6xhiSQE) for a direct Python grid-BFS worked example.
 
 **Practice 1 — Number of Islands (Connected Components)**
 Pattern: DFS/BFS flood-fill from every unvisited land cell, marking visited in-place or via a `visited` set.
@@ -364,6 +398,8 @@ def shortest_path(grid):
 
 ### Day 7 — Fri 2026-08-21: Simulation + Full Mock GCA #1
 **Concepts:** simulation = literally executing the rules step by step (robot movement, game-of-life-style state updates, parsing-and-applying a sequence of instructions). No clever algorithm needed — the skill is precise, bug-free state management.
+
+**Watch:** This is the other real gap — "simulation" isn't a branded YouTube category the way sliding-window or DP are, because it's a mindset (careful state management) more than an algorithm. No dedicated playlist recommendation; instead search "NeetCode Game of Life" and "NeetCode Spiral Matrix" individually for worked Python examples of the snapshot-then-apply discipline described in Practice 2 below.
 
 **Practice 1 — Spiral/Robot Movement Simulation**
 Pattern: maintain `(row, col, direction)` state, apply each instruction, handle wraparound/bounds/obstacles exactly as specified.
@@ -442,6 +478,8 @@ def clear_full_rows(grid):
 
 ### Day 8 — Sat 2026-08-22: Weak-Area Drills + Stack/DP Coverage + Full Mock GCA #2
 **Concepts:** Whatever your Day 7 mock exposed as weakest — spend the first 60 minutes drilling *only* that category (re-read the relevant section above, do 2–3 fresh problems in it). Then 30 minutes covering two patterns not otherwise in this plan but reported as recurring in Capital One's candidate pool: **stack (balanced-brackets family)** and **basic 1D DP**. Do not review everything evenly; concentrate force where the mock showed the gap.
+
+**Watch:** takeUforward [L1: Introduction to Stack and Queue](https://www.youtube.com/watch?v=tqQ5fTamIN4) + [L2: Check for Balanced Parentheses](https://www.youtube.com/watch?v=xwjS0iZhw4I) for the stack half. For DP, [Back To Back SWE — Dynamic Programming, Recursion, & Backtracking playlist](https://www.youtube.com/playlist?list=PLiQ766zSC5jM2OKVr8sooOuGgZkvnOCTI) (~6.5 hrs / 23 problems total — just watch the Coin Change video, not the whole thing, given today's time budget).
 
 **Practice 1 — Valid Parentheses (stack)**
 Pattern: push opening brackets, on a closing bracket check the stack top matches; empty stack at the end = balanced.
