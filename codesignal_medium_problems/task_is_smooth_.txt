@@ -1,0 +1,14 @@
+TASK NAME: Is Smooth?
+DESCRIPTION:
+An array is called smooth if its first and last elements are equal to the “middle” element(s).  
+For odd length the middle is the single central element; for even length it is the sum of the two central elements.
+
+```python
+def solution(arr):
+    n = len(arr)
+    if n % 2 == 1:
+        mid = arr[n // 2]
+    else:
+        mid = arr[n // 2 - 1] + arr[n // 2]
+    return arr[0] == arr[-1] == mid
+```

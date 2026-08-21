@@ -1,0 +1,17 @@
+TASK NAME: Number of Ways to Paint N × 3 Grid
+TASK NUMBER: 94
+DESCRIPTION:
+You have a grid of size `n x 3` and you want to paint each cell with exactly one of the three colors: Red, Yellow, or Green, while making sure that no two adjacent cells have the same color.  
+Return the number of ways to color the grid modulo `10^9 + 7`.
+
+```python
+def solution(n):
+    MOD = 10**9 + 7
+    # 121-type (ABA) and 123-type (ABC) colorings
+    a121, a123 = 6, 6
+    for _ in range(n - 1):
+        new_121 = (3 * a121 + 2 * a123) % MOD
+        new_123 = (2 * a121 + 2 * a123) % MOD
+        a121, a123 = new_121, new_123
+    return (a121 + a123) % MOD
+```

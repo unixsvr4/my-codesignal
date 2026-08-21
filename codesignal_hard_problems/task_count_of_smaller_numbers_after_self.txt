@@ -1,0 +1,17 @@
+TASK NAME: Count of Smaller Numbers After Self
+TASK NUMBER: 57
+DESCRIPTION:
+Given an integer array `nums`, return an integer array `counts` where `counts[i]` is the number of smaller elements to the right of `nums[i]`.
+
+```python
+from sortedcontainers import SortedList
+
+def solution(nums):
+    sorted_list = SortedList()
+    result = []
+    for num in reversed(nums):
+        idx = sorted_list.bisect_left(num)
+        result.append(idx)
+        sorted_list.add(num)
+    return result[::-1]
+```

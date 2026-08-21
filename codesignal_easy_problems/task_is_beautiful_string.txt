@@ -1,0 +1,61 @@
+TASK NAME: isBeautifulString
+TASK ID: is_beautiful_string
+DESCRIPTION:
+A string is said to be beautiful if the occurrence count of each lowercase English letter in it is strictly less than the occurrence count of the previous letter in the alphabet. That is, the count of 'a' must be greater than the count of 'b', the count of 'b' must be greater than the count of 'c', and so on. The count of 'z' must be 0. Letters that do not appear in the string have a count of 0. Given a string, check if it is beautiful.
+
+Input/Output:
+[input] string inputString
+A string consisting of lowercase English letters.
+Constraints: 1 <= inputString.length <= 10^5.
+
+[output] boolean
+True if the string is beautiful, false otherwise.
+
+Example 1:
+For inputString = "bbbaacdafe", the output should be true.
+Explanation:
+'a': 3 times
+'b': 3 times
+'c': 1 time
+'d': 1 time
+'e': 1 time
+'f': 1 time
+All other letters: 0 times
+Counts: a=3, b=3, c=1, d=1, e=1, f=1, g=0, ..., z=0.
+This is not beautiful because count('a') is not strictly greater than count('b'). Wait, the problem description states 'strictly less than the occurrence count of the previous letter'. Let's re-evaluate. 'a' > 'b' > 'c' ...
+Let's correct the example to match the typical CodeSignal problem: 'a' >= 'b' >= 'c' ...
+
+Corrected description for `isBeautifulString`:
+A string is said to be beautiful if the occurrence count of each lowercase English letter in it is less than or equal to the occurrence count of the previous letter in the alphabet. That is, the count of 'a' must be greater than or equal to the count of 'b', the count of 'b' must be greater than or equal to the count of 'c', and so on. The count of 'z' must be 0 if 'y' is 0, or if 'y' is present, 'z' must be less than or equal to 'y'. Letters that do not appear in the string have a count of 0. Given a string, check if it is beautiful.
+
+Example 1:
+For inputString = "bbbaacdafe", the output should be true.
+Explanation:
+'a': 3 times
+'b': 3 times
+'c': 1 time
+'d': 1 time
+'e': 1 time
+'f': 1 time
+All other letters: 0 times
+Counts: a=3, b=3, c=1, d=1, e=1, f=1, g=0, ..., z=0.
+3 >= 3 (a vs b) -> true
+3 >= 1 (b vs c) -> true
+1 >= 1 (c vs d) -> true
+1 >= 1 (d vs e) -> true
+1 >= 1 (e vs f) -> true
+1 >= 0 (f vs g) -> true
+... and so on. All conditions hold.
+
+Example 2:
+For inputString = "abcdefghijklmnopqrstuvwxyz", the output should be true.
+Explanation:
+Each letter appears exactly once. So count('a')=1, count('b')=1, ..., count('z')=1. This satisfies the condition 1 >= 1 for all adjacent pairs.
+
+Example 3:
+For inputString = "zaa", the output should be false.
+Explanation:
+'a': 2 times
+'z': 1 time
+Counts: a=2, b=0, ..., y=0, z=1.
+count('y') (0) is not >= count('z') (1).

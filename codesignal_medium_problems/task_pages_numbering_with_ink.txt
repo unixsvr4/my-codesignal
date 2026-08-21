@@ -1,0 +1,17 @@
+TASK NAME: Pages Numbering With Ink
+DESCRIPTION:
+You start numbering pages from page `current` and have `numberOfDigits` units of ink left (each digit costs 1).  
+How many complete pages can you number?
+
+```python
+def solution(current, numberOfDigits):
+    pages = 0
+    while True:
+        digits_needed = len(str(current))
+        if numberOfDigits < digits_needed:
+            break
+        numberOfDigits -= digits_needed
+        current += 1
+        pages += 1
+    return pages
+```

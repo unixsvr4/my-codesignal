@@ -1,0 +1,4 @@
+TASK NAME: firstNonRepeatingCharacter
+TASK ID: first_non_repeating_character
+DESCRIPTION:
+Given a string s, find the first non-repeating character in it and return its index. If it does not exist, return -1.Input: A string s consisting of lowercase English letters.Output: An integer representing the 0-indexed position of the first non-repeating character, or -1 if none exists.Constraints: 1 <= s.length <= 10^5, s consists of only lowercase English letters.Example 1:Input: s = "leetcode"Output: 0Explanation: 'l' is the first character that appears only once.Example 2:Input: s = "loveleetcode"Output: 2Explanation: 'v' is the first character that appears only once.Example 3:Input: s = "aabb"Output: -1Explanation: All characters repeat.

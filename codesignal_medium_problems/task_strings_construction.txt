@@ -1,0 +1,12 @@
+TASK NAME: Strings Construction
+DESCRIPTION:
+Given two strings `a` and `b`, return how many times you can construct string `a` using letters from string `b` (each letter from `b` can be used only once).
+
+```python
+from collections import Counter
+
+def solution(a, b):
+    count_a = Counter(a)
+    count_b = Counter(b)
+    return min(count_b[c] // count_a[c] for c in count_a)
+```

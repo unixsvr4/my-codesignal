@@ -1,0 +1,28 @@
+TASK NAME: isPointInRectangle
+TASK ID: point_in_rectangle
+DESCRIPTION:
+Given the coordinates of a point and the coordinates of two opposite corners of a rectangle (parallel to the axes), determine if the point lies inside or on the boundary of the rectangle.
+
+Input:
+`pointX`: An integer representing the x-coordinate of the point.
+`pointY`: An integer representing the y-coordinate of the point.
+`rectX1`: An integer representing the x-coordinate of the first rectangle corner.
+`rectY1`: An integer representing the y-coordinate of the first rectangle corner.
+`rectX2`: An integer representing the x-coordinate of the second rectangle corner.
+`rectY2`: An integer representing the y-coordinate of the second rectangle corner.
+
+Output:
+A boolean value: `true` if the point is inside or on the boundary of the rectangle, `false` otherwise.
+
+Constraints:
+-1000 <= `pointX`, `pointY`, `rectX1`, `rectY1`, `rectX2`, `rectY2` <= 1000
+`rectX1` != `rectX2` and `rectY1` != `rectY2` (the rectangle has non-zero area).
+
+Examples:
+1. For `pointX = 5`, `pointY = 5`, `rectX1 = 0`, `rectY1 = 0`, `rectX2 = 10`, `rectY2 = 10`
+   The output should be `true`.
+   Explanation: The rectangle spans from (0,0) to (10,10). The point (5,5) is clearly within these bounds.
+
+2. For `pointX = 12`, `pointY = 3`, `rectX1 = 1`, `rectY1 = 1`, `rectX2 = 10`, `rectY2 = 5`
+   The output should be `false`.
+   Explanation: The rectangle spans from (1,1) to (10,5). The point (12,3) has an x-coordinate of 12, which is greater than the maximum x-coordinate of the rectangle (10), so it's outside.

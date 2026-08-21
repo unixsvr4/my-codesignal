@@ -1,0 +1,15 @@
+TASK NAME: Lowest Common Ancestor of a Binary Tree
+TASK NUMBER: 18
+DESCRIPTION:
+Given a binary tree, find the lowest common ancestor (LCA) of two given nodes in the tree.
+
+```python
+def solution(root, p, q):
+    if not root or root == p or root == q:
+        return root
+    left = solution(root.left, p, q)
+    right = solution(root.right, p, q)
+    if left and right:
+        return root
+    return left or right
+```

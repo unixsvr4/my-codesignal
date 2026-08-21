@@ -1,0 +1,14 @@
+TASK NAME: Different Squares
+DESCRIPTION:
+Count the number of distinct 2×2 submatrices in the given matrix.
+
+```python
+def solution(matrix):
+    seen = set()
+    for i in range(len(matrix) - 1):
+        for j in range(len(matrix[0]) - 1):
+            square = (matrix[i][j], matrix[i][j+1],
+                      matrix[i+1][j], matrix[i+1][j+1])
+            seen.add(square)
+    return len(seen)
+```

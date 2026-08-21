@@ -1,0 +1,20 @@
+TASK NAME: Are Following Patterns
+DESCRIPTION:
+Given an array of strings `strings` and a pattern array `patterns`,  
+check whether `strings` follows the same pattern (same strings map to same pattern values and vice versa).
+
+```python
+def solution(strings, patterns):
+    if len(strings) != len(patterns):
+        return False
+    s_to_p = {}
+    p_to_s = {}
+    for s, p in zip(strings, patterns):
+        if s in s_to_p and s_to_p[s] != p:
+            return False
+        if p in p_to_s and p_to_s[p] != s:
+            return False
+        s_to_p[s] = p
+        p_to_s[p] = s
+    return True
+```

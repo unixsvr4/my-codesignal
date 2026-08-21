@@ -1,0 +1,16 @@
+TASK NAME: Possible Sums
+DESCRIPTION:
+You have coins of certain values and limited quantities.  
+Return how many different positive sums you can obtain by choosing any number of each coin (including zero).
+
+```python
+def solution(coins, quantity):
+    possible = {0}
+    for coin, qty in zip(coins, quantity):
+        new_sums = set()
+        for s in possible:
+            for i in range(1, qty + 1):
+                new_sums.add(s + coin * i)
+        possible |= new_sums
+    return len(possible) - 1  # exclude 0
+```

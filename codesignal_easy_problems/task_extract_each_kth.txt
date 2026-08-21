@@ -1,0 +1,4 @@
+TASK NAME: extractEachKth
+TASK ID: extract_each_kth
+DESCRIPTION:
+Given an array of integers 'inputArray' and an integer 'k', remove every 'k'-th element from 'inputArray'.Example:For 'inputArray = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]' and 'k = 3', the output should be 'extractEachKth(inputArray, k) = [1, 2, 4, 5, 7, 8, 10]'.The 3rd element (3), 6th element (6), and 9th element (9) are removed.For 'inputArray = [1, 1, 1, 1, 1]' and 'k = 1', the output should be 'extractEachKth(inputArray, k) = []'.Every 1st element is removed, resulting in an empty array.Input/Output:* [input] array.integer inputArray'1 <= inputArray.length <= 1000''-1000 <= inputArray[i] <= 1000'* [input] integer k'1 <= k <= 1000'* [output] array.integerThe 'inputArray' with every 'k'-th element removed.

@@ -1,0 +1,33 @@
+TASK NAME: Student Attendance Record II
+TASK NUMBER: 48
+DESCRIPTION:
+An attendance record for a student can be represented as a string containing only the characters `'A'` (absent), `'L'` (late), and `'P'` (present).  
+A student is eligible if they have been absent for strictly fewer than 2 days total and have never been late for 3 or more consecutive days.  
+Given an integer `n`, return the number of possible attendance records of length `n` that make a student eligible.  
+The answer may be large, so return it modulo `10^9 + 7`.
+
+```python
+def solution(n):
+    MOD = 10**9 + 7
+    # dp[i][a][l] = ways for length i, with a absences, ending with l consecutive L
+    dp = [[[0] * 3 for _ in range(2)] for _ in range(n + 1)]
+    dp[0][0][0] = 1
+
+    for i in range(1, n + 1):
+        for a in range(2):
+            for l in range(3):
+                # add P
+                dp[i][a][0] = (dp[i][a][0] + dp[i-1][a][l]) % MOD
+                # add A
+                if a > 0:
+                    dp[i][a][0] = (dp[i][a][0] + dp[i-1][a-1][l]) % MOD
+                # add L
+                if l > 0:
+                    dp[i][a][l] = (dp[i][a][l] + dp[i-1][a][l-1]) % MOD
+
+    total = 0
+    for a in range(2):
+        for l in range(3):
+            total = (total + dp[n][a][l]) % MOD
+    return total
+```

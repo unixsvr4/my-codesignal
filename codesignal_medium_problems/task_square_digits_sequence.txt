@@ -1,0 +1,14 @@
+TASK NAME: Square Digits Sequence
+DESCRIPTION:
+Start with a number `a0`. Each next number is the sum of the squares of the digits of the previous number.  
+Return how many elements the sequence has before a value is repeated.
+
+```python
+def solution(a0):
+    seen = set()
+    current = a0
+    while current not in seen:
+        seen.add(current)
+        current = sum(int(d) ** 2 for d in str(current))
+    return len(seen) + 1
+```

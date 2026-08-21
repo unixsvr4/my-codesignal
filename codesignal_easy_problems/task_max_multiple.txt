@@ -1,0 +1,4 @@
+TASK NAME: maxMultiple
+TASK ID: max_multiple
+DESCRIPTION:
+Given a divisor and a bound, find the largest integer N such that:N is divisible by divisor.N is less than or equal to bound.N is greater than 0.It is guaranteed that such a number exists.Input: divisor (integer, 2 <= divisor <= 10), bound (integer, 5 <= bound <= 100)Output: integer (the largest multiple)Example 1: divisor = 3, bound = 10 -> 9 (9 is divisible by 3, 9 <= 10, 9 > 0)Example 2: divisor = 7, bound = 23 -> 21 (21 is divisible by 7, 21 <= 23, 21 > 0)

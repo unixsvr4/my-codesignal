@@ -1,0 +1,4 @@
+TASK NAME: arrayMaxConsecutiveSum
+TASK ID: array_max_consecutive_sum
+DESCRIPTION:
+Given an array of integers 'inputArray' and an integer 'k', find the maximal possible sum of 'k' consecutive elements in the array.Example:For 'inputArray = [2, 3, 5, 1, 6]' and 'k = 2', the output should be 'arrayMaxConsecutiveSum(inputArray, k) = 8'.* '2 + 3 = 5'* '3 + 5 = 8'* '5 + 1 = 6'* '1 + 6 = 7'The maximal sum is '8'.For 'inputArray = [1, 2, 3, 4, 5]' and 'k = 1', the output should be 'arrayMaxConsecutiveSum(inputArray, k) = 5'.The maximal sum of 1 consecutive element is the largest element itself, which is 5.Input/Output:* [input] array.integer inputArray'3 <= inputArray.length <= 10^5''1 <= inputArray[i] <= 1000'* [input] integer k'1 <= k <= inputArray.length'* [output] integerThe maximal sum of 'k' consecutive elements.

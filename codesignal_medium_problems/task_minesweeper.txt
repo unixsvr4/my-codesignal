@@ -1,0 +1,22 @@
+TASK NAME: Minesweeper
+DESCRIPTION:
+Given a boolean matrix where `True` means a mine, return a matrix of the same size where each cell contains the number of adjacent mines (including diagonals). Cells with mines themselves can contain any value.
+
+```python
+def solution(matrix):
+    rows, cols = len(matrix), len(matrix[0])
+    result = [[0] * cols for _ in range(rows)]
+    directions = [(-1,-1), (-1,0), (-1,1), (0,-1), (0,1), (1,-1), (1,0), (1,1)]
+
+    for i in range(rows):
+        for j in range(cols):
+            if matrix[i][j]:
+                continue
+            count = 0
+            for di, dj in directions:
+                ni, nj = i + di, j + dj
+                if 0 <= ni < rows and 0 <= nj < cols and matrix[ni][nj]:
+                    count += 1
+            result[i][j] = count
+    return result
+```

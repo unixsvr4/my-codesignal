@@ -1,0 +1,17 @@
+TASK NAME: alphabeticShift
+TASK ID: alphabetic_shift
+DESCRIPTION:
+Given a string, your task is to replace each of its characters with the next one in the English alphabet; i.e. replace 'a' with 'b', 'b' with 'c', etc. 'z' should be replaced with 'a'.
+
+Example:
+For inputString = "crazy", the output should be "dsbaz".
+Explanation: 'c' -> 'd', 'r' -> 's', 'a' -> 'b', 'z' -> 'a', 'y' -> 'z'.
+For inputString = "abc", the output should be "bcd".
+
+Input/Output:
+[input] string inputString
+A non-empty string consisting of lowercase English letters.
+Constraints: 1 <= inputString.length <= 10.
+
+[output] string
+The resulting string after the shift.

@@ -1,0 +1,28 @@
+TASK NAME: validTime
+TASK ID: valid_time
+DESCRIPTION:
+Check if the given string is a valid time in 24-hour format. The string should be in the "HH:MM" format, where HH is a two-digit hour (00-23) and MM is a two-digit minute (00-59).
+
+Input/Output:
+[input] string time
+A string representing a potential time.
+Constraints: 5 <= time.length <= 5.
+
+[output] boolean
+True if the given string is a valid time, false otherwise.
+
+Example 1:
+For time = "13:58", the output should be true.
+Explanation: 13 is between 00 and 23, and 58 is between 00 and 59.
+
+Example 2:
+For time = "25:51", the output should be false.
+Explanation: 25 is not a valid hour (must be 00-23).
+
+Example 3:
+For time = "02:76", the output should be false.
+Explanation: 76 is not a valid minute (must be 00-59).
+
+Example 4:
+For time = "--:--", the output should be false.
+Explanation: The format is incorrect, and characters are not digits.

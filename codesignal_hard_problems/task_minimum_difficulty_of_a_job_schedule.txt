@@ -1,0 +1,25 @@
+TASK NAME: Minimum Difficulty of a Job Schedule
+TASK NUMBER: 53
+DESCRIPTION:
+You want to schedule a list of jobs in `d` days. Jobs are dependent (to work on the `i`-th job, you have to finish all the jobs `j` where `0 <= j < i`).  
+You have to finish at least one task every day. The difficulty of a job schedule is the sum of difficulties of each day of the `d` days.  
+The difficulty of a day is the maximum difficulty of a job done on that day.  
+Return the minimum difficulty of a job schedule. If you cannot find a schedule for the jobs, return `-1`.
+
+```python
+def solution(jobDifficulty, d):
+    n = len(jobDifficulty)
+    if n < d:
+        return -1
+
+    dp = [[float('inf')] * (d + 1) for _ in range(n + 1)]
+    dp[0][0] = 0
+
+    for i in range(1, n + 1):
+        for days in range(1, min(i, d) + 1):
+            max_diff = 0
+            for j in range(i - 1, days - 2, -1):
+                max_diff = max(max_diff, jobDifficulty[j])
+                dp[i][days] = min(dp[i][days], dp[j][days - 1] + max_diff)
+    return dp[n][d] if dp[n][d] != float('inf') else -1
+```

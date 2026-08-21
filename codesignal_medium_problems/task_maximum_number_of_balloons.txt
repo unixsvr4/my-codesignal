@@ -1,0 +1,11 @@
+TASK NAME: Maximum Number of Balloons
+DESCRIPTION:
+Given a string of characters, return the maximum number of times you can form the word `"balloon"` using the letters from the string (each letter can be used only once).
+
+```python
+from collections import Counter
+
+def solution(text):
+    count = Counter(text)
+    return min(count['b'], count['a'], count['l'] // 2, count['o'] // 2, count['n'])
+```

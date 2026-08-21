@@ -1,0 +1,20 @@
+TASK NAME: firstDuplicateCharacter
+TASK ID: first_duplicate_character
+DESCRIPTION:
+Given a string, find the first character that appears more than once. If no character is duplicated, return an empty string.
+
+Example:
+For inputString = "abacaba", the output should be "a".
+Explanation: 'a' appears at index 0 and 2. 'b' appears at index 1 and 4. 'c' appears at index 3 and 5. The first 'a' (at index 0) has its duplicate (at index 2) appear earliest compared to the duplicates of 'b' and 'c'.
+For inputString = "abccba", the output should be "c".
+Explanation: 'c' appears at index 2 and 3. 'b' appears at index 1 and 4. 'a' appears at index 0 and 5. The first 'c' (at index 2) has its duplicate (at index 3) appear earliest.
+For inputString = "abcde", the output should be "".
+Explanation: No character is duplicated.
+
+Input/Output:
+[input] string inputString
+A non-empty string consisting of lowercase English letters.
+Constraints: 1 <= inputString.length <= 10^5.
+
+[output] string
+The first duplicated character, or an empty string if no character is duplicated.

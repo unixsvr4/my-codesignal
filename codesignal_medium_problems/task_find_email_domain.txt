@@ -1,0 +1,8 @@
+TASK NAME: Find Email Domain
+DESCRIPTION:
+Given an email address as a string, return its domain part (everything after the last `@` symbol).
+
+```python
+def solution(address):
+    return address.split('@')[-1]
+```

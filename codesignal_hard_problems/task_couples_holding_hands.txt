@@ -1,0 +1,24 @@
+TASK NAME: Couples Holding Hands
+TASK NUMBER: 86
+DESCRIPTION:
+N couples sit in 2N seats arranged in a row and want to hold hands.  
+We want to know the minimum number of swaps so that every couple is sitting side by side.  
+A swap consists of choosing any two people, then they stand up and switch seats.
+
+```python
+def solution(row):
+    n = len(row)
+    pos = {val: i for i, val in enumerate(row)}
+    swaps = 0
+
+    for i in range(0, n, 2):
+        partner = row[i] ^ 1
+        if row[i+1] != partner:
+            j = pos[partner]
+            # swap
+            row[i+1], row[j] = row[j], row[i+1]
+            pos[row[j]] = j
+            pos[partner] = i + 1
+            swaps += 1
+    return swaps
+```

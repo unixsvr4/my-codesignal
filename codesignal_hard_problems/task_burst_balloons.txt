@@ -1,0 +1,23 @@
+TASK NAME: Burst Balloons
+TASK NUMBER: 28
+DESCRIPTION:
+You are given `n` balloons, indexed from `0` to `n-1`. Each balloon is painted with a number on it represented by an array `nums`.  
+You are asked to burst all the balloons. If you burst the `i`-th balloon, you will get `nums[i-1] * nums[i] * nums[i+1]` coins.  
+Return the maximum coins you can collect by bursting the balloons wisely.
+
+```python
+def solution(nums):
+    nums = [1] + nums + [1]
+    n = len(nums)
+    dp = [[0] * n for _ in range(n)]
+
+    for length in range(1, n-1):
+        for left in range(n - length - 1):
+            right = left + length + 1
+            for i in range(left + 1, right):
+                dp[left][right] = max(
+                    dp[left][right],
+                    nums[left] * nums[i] * nums[right] + dp[left][i] + dp[i][right]
+                )
+    return dp[0][n-1]
+```

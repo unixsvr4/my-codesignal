@@ -1,0 +1,10 @@
+TASK NAME: Kth Largest Element
+DESCRIPTION:
+Find the k-th largest element in an unsorted array (1-based, k = 1 means the largest element).
+
+```python
+import heapq
+
+def solution(nums, k):
+    return heapq.nlargest(k, nums)[-1]
+```

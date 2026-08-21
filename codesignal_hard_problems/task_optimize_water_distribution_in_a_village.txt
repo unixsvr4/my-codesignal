@@ -1,0 +1,34 @@
+TASK NAME: Optimize Water Distribution in a Village
+TASK NUMBER: 83
+DESCRIPTION:
+There are `n` houses in a village. You want to supply water to all houses by building wells and laying pipes.  
+You are given integers `n`, `wells` where `wells[i]` is the cost to build a well in house `i+1`, and `pipes` where `pipes[j] = [house1j, house2j, costj]`.  
+Return the minimum total cost to supply water to all houses.
+
+```python
+import heapq
+from collections import defaultdict
+
+def solution(n, wells, pipes):
+    graph = defaultdict(list)
+    for u, v, cost in pipes:
+        graph[u].append((v, cost))
+        graph[v].append((u, cost))
+    for i, cost in enumerate(wells, 1):
+        graph[0].append((i, cost))  # virtual node 0
+
+    visited = set()
+    pq = [(0, 0)]  # cost, node
+    total = 0
+
+    while pq and len(visited) <= n:
+        cost, node = heapq.heappop(pq)
+        if node in visited:
+            continue
+        visited.add(node)
+        total += cost
+        for nei, c in graph[node]:
+            if nei not in visited:
+                heapq.heappush(pq, (c, nei))
+    return total
+```

@@ -1,0 +1,14 @@
+TASK NAME: Is Power?
+DESCRIPTION:
+Check whether the given number can be represented as `a^b` where `a > 0` and `b > 1`.
+
+```python
+def solution(n):
+    if n == 1:
+        return True
+    for b in range(2, 33):
+        a = round(n ** (1 / b))
+        if a > 1 and a ** b == n:
+            return True
+    return False
+```

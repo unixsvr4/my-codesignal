@@ -1,0 +1,12 @@
+TASK NAME: Valid Time
+DESCRIPTION:
+Check if the string is a valid time in `"HH:MM"` 24-hour format.
+
+```python
+def solution(time):
+    try:
+        h, m = map(int, time.split(':'))
+        return 0 <= h <= 23 and 0 <= m <= 59
+    except ValueError:
+        return False
+```

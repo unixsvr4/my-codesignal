@@ -1,0 +1,25 @@
+TASK NAME: Maximum Number of Achievable Transfer Requests
+TASK NUMBER: 93
+DESCRIPTION:
+We have `n` buildings numbered from `0` to `n - 1`.  
+You are given an array `requests` where `requests[i] = [fromi, toi]` represents a building-to-building request to transfer a person.  
+Return the maximum number of achievable requests such that the net change of people in every building is zero.
+
+```python
+def solution(n, requests):
+    m = len(requests)
+    max_requests = 0
+
+    for mask in range(1 << m):
+        balance = [0] * n
+        count = 0
+        for i in range(m):
+            if mask & (1 << i):
+                fr, to = requests[i]
+                balance[fr] -= 1
+                balance[to] += 1
+                count += 1
+        if all(b == 0 for b in balance):
+            max_requests = max(max_requests, count)
+    return max_requests
+```

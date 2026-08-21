@@ -1,0 +1,43 @@
+TASK NAME: Parallel Courses II
+TASK NUMBER: 81
+DESCRIPTION:
+You are given an integer `n`, which indicates that there are `n` courses labeled from `1` to `n`.  
+You are also given an array `relations` where `relations[i] = [prevCoursei, nextCoursei]`.  
+In one semester, you can take at most `k` courses as long as you have taken all the prerequisite courses for the courses you are taking.  
+Return the minimum number of semesters needed to take all courses.
+
+```python
+from functools import cache
+
+def solution(n, relations, k):
+    prereq = [0] * n
+    for prev, nxt in relations:
+        prereq[nxt - 1] |= 1 << (prev - 1)
+
+    @cache
+    def dp(mask):
+        if mask == (1 << n) - 1:
+            return 0
+        available = []
+        for i in range(n):
+            if (mask & (1 << i)) == 0 and (mask & prereq[i]) == prereq[i]:
+                available.append(i)
+        # try all subsets of available courses of size <= k
+        min_sem = float('inf')
+        def choose(start, chosen):
+            nonlocal min_sem
+            if len(chosen) > 0:
+                new_mask = mask
+                for c in chosen:
+                    new_mask |= 1 << c
+                min_sem = min(min_sem, 1 + dp(new_mask))
+            if len(chosen) == k:
+                return
+            for i in range(start, len(available)):
+                choose(i + 1, chosen + [available[i]])
+
+        choose(0, [])
+        return min_sem
+
+    return dp(0)
+```

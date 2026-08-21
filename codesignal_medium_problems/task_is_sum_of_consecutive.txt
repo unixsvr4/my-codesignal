@@ -1,0 +1,15 @@
+TASK NAME: Is Sum of Consecutive
+DESCRIPTION:
+Count the number of ways a number can be written as a sum of two or more consecutive positive integers.
+
+```python
+def solution(n):
+    count = 0
+    for length in range(2, n + 1):
+        # Solve: length * (2*start + length - 1) / 2 = n
+        if (2 * n) % length == 0:
+            temp = (2 * n) // length - length + 1
+            if temp > 0 and temp % 2 == 0:
+                count += 1
+    return count
+```

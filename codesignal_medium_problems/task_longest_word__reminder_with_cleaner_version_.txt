@@ -1,0 +1,11 @@
+TASK NAME: Longest Word (reminder with cleaner version)
+DESCRIPTION:
+Return the longest sequence of English letters in the text.
+
+```python
+import re
+
+def solution(text):
+    words = re.findall(r'[A-Za-z]+', text)
+    return max(words, key=len) if words else ""
+```

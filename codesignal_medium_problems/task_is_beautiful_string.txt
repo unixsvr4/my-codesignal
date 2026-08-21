@@ -1,0 +1,16 @@
+TASK NAME: Is Beautiful String
+DESCRIPTION:
+A string is called beautiful if each letter of the alphabet appears in it no more times than the previous letter  
+(i.e. the counts are non-increasing from `'a'` to `'z'`).  
+Check whether the given string is beautiful.
+
+```python
+from collections import Counter
+
+def solution(inputString):
+    counts = Counter(inputString)
+    for c in range(ord('b'), ord('z') + 1):
+        if counts[chr(c)] > counts[chr(c - 1)]:
+            return False
+    return True
+```

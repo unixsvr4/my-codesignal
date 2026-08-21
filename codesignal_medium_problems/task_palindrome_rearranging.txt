@@ -1,0 +1,10 @@
+TASK NAME: Palindrome Rearranging
+DESCRIPTION:
+Given a string, check whether its characters can be rearranged to form a palindrome.
+
+```python
+from collections import Counter
+
+def solution(inputString):
+    return sum(count % 2 for count in Counter(inputString).values()) <= 1
+```

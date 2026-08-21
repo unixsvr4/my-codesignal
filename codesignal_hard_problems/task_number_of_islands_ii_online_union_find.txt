@@ -1,0 +1,52 @@
+TASK NAME: Number of Islands II (Online / Union-Find)
+TASK NUMBER: 25
+DESCRIPTION:
+You are given an empty grid of size `m x n` and a list of positions to add land.  
+After each addition, return the number of islands currently on the grid.
+
+```python
+def solution(m, n, positions):
+    parent = {}
+    rank = {}
+    count = 0
+    directions = [(-1,0),(1,0),(0,-1),(0,1)]
+
+    def find(x):
+        if parent[x] != x:
+            parent[x] = find(parent[x])
+        return parent[x]
+
+    def union(x, y):
+        nonlocal count
+        px, py = find(x), find(y)
+        if px == py:
+            return
+        if rank[px] < rank[py]:
+            parent[px] = py
+        elif rank[px] > rank[py]:
+            parent[py] = px
+        else:
+            parent[py] = px
+            rank[px] += 1
+        count -= 1
+
+    result = []
+    land = set()
+
+    for r, c in positions:
+        if (r, c) in land:
+            result.append(count)
+            continue
+        land.add((r, c))
+        parent[(r, c)] = (r, c)
+        rank[(r, c)] = 0
+        count += 1
+
+        for dr, dc in directions:
+            nr, nc = r + dr, c + dc
+            if (nr, nc) in land:
+                union((r, c), (nr, nc))
+
+        result.append(count)
+    return result
+```

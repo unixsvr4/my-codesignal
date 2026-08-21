@@ -1,0 +1,13 @@
+TASK NAME: Longest Word
+DESCRIPTION:
+Given a string consisting of English letters, digits, spaces and punctuation,  
+return the longest word (a maximal consecutive sequence of English letters).  
+If there are multiple answers, return the first one that appears.
+
+```python
+import re
+
+def solution(text):
+    words = re.findall(r'[A-Za-z]+', text)
+    return max(words, key=len) if words else ''
+```

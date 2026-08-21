@@ -1,0 +1,18 @@
+TASK NAME: Next Larger
+DESCRIPTION:
+For each element in the array, find the next larger element to its right.  
+If none exists, put `-1`.
+
+```python
+def solution(a):
+    n = len(a)
+    result = [-1] * n
+    stack = []  # indices
+
+    for i in range(n):
+        while stack and a[stack[-1]] < a[i]:
+            result[stack.pop()] = a[i]
+        stack.append(i)
+
+    return result
+```

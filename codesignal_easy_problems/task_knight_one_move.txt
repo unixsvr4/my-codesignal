@@ -1,0 +1,26 @@
+TASK NAME: canKnightMove
+TASK ID: knight_one_move
+DESCRIPTION:
+Given the starting and target coordinates of a knight on a chessboard, determine if the knight can move from the start to the target in a single move.
+
+Input:
+`startX`: An integer representing the starting x-coordinate (column, 1-indexed).
+`startY`: An integer representing the starting y-coordinate (row, 1-indexed).
+`targetX`: An integer representing the target x-coordinate (column, 1-indexed).
+`targetY`: An integer representing the target y-coordinate (row, 1-indexed).
+
+Output:
+A boolean value: `true` if the knight can move from `(startX, startY)` to `(targetX, targetY)` in one move, `false` otherwise.
+
+Constraints:
+1 <= `startX`, `startY`, `targetX`, `targetY` <= 8
+`startX` and `startY` will not be equal to `targetX` and `targetY` simultaneously (knight must move).
+
+Examples:
+1. For `startX = 3`, `startY = 3`, `targetX = 5`, `targetY = 4`
+   The output should be `true`.
+   Explanation: A knight moves in an 'L' shape: two squares in one cardinal direction (horizontal or vertical) and then one square in a perpendicular direction. Moving from (3,3) to (5,4) involves moving 2 squares right (x-axis) and 1 square up (y-axis), which is a valid knight move.
+
+2. For `startX = 1`, `startY = 1`, `targetX = 2`, `targetY = 2`
+   The output should be `false`.
+   Explanation: Moving from (1,1) to (2,2) is a diagonal move of one square, which is not a valid knight move.

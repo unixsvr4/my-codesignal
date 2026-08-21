@@ -1,0 +1,15 @@
+TASK NAME: Chess Knight
+DESCRIPTION:
+Given the position of a knight on a chessboard (e.g. `"a1"`), return how many different squares it can move to in one move.
+
+```python
+def solution(cell):
+    x, y = ord(cell[0]) - ord('a'), int(cell[1]) - 1
+    moves = [(-2,-1),(-2,1),(-1,-2),(-1,2),(1,-2),(1,2),(2,-1),(2,1)]
+    count = 0
+    for dx, dy in moves:
+        nx, ny = x + dx, y + dy
+        if 0 <= nx < 8 and 0 <= ny < 8:
+            count += 1
+    return count
+```

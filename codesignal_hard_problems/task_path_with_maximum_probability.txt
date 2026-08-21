@@ -1,0 +1,32 @@
+TASK NAME: Path with Maximum Probability
+TASK NUMBER: 75
+DESCRIPTION:
+You are given an undirected weighted graph of `n` nodes (0-indexed), represented by an edge list where `edges[i] = [a, b]` is an undirected edge connecting the nodes `a` and `b` with a probability of success of traversing that edge `succProb[i]`.  
+Given two nodes `start` and `end`, find the path with the maximum probability of success to go from `start` to `end` and return its success probability.
+
+```python
+import heapq
+from collections import defaultdict
+
+def solution(n, edges, succProb, start, end):
+    graph = defaultdict(list)
+    for (a, b), p in zip(edges, succProb):
+        graph[a].append((b, p))
+        graph[b].append((a, p))
+
+    pq = [(-1.0, start)]  # max-heap by probability
+    prob = [0.0] * n
+    prob[start] = 1.0
+
+    while pq:
+        p, node = heapq.heappop(pq)
+        p = -p
+        if node == end:
+            return p
+        for nei, edge_p in graph[node]:
+            new_p = p * edge_p
+            if new_p > prob[nei]:
+                prob[nei] = new_p
+                heapq.heappush(pq, (-new_p, nei))
+    return 0.0
+```

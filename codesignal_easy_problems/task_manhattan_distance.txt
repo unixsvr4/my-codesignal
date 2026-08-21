@@ -1,0 +1,25 @@
+TASK NAME: taxiCabDistance
+TASK ID: manhattan_distance
+DESCRIPTION:
+Calculate the Manhattan distance (also known as taxicab distance or L1 distance) between two points in a 2D Cartesian coordinate system.
+
+Input:
+`x1`: An integer representing the x-coordinate of the first point.
+`y1`: An integer representing the y-coordinate of the first point.
+`x2`: An integer representing the x-coordinate of the second point.
+`y2`: An integer representing the y-coordinate of the second point.
+
+Output:
+An integer representing the Manhattan distance between the two points.
+
+Constraints:
+-1000 <= `x1`, `y1`, `x2`, `y2` <= 1000
+
+Examples:
+1. For `x1 = 1`, `y1 = 1`, `x2 = 4`, `y2 = 5`
+   The output should be `7`.
+   Explanation: The absolute difference in x-coordinates is `|1 - 4| = 3`. The absolute difference in y-coordinates is `|1 - 5| = 4`. The Manhattan distance is `3 + 4 = 7`.
+
+2. For `x1 = -2`, `y1 = 0`, `x2 = 3`, `y2 = -4`
+   The output should be `9`.
+   Explanation: The absolute difference in x-coordinates is `|-2 - 3| = |-5| = 5`. The absolute difference in y-coordinates is `|0 - (-4)| = |4| = 4`. The Manhattan distance is `5 + 4 = 9`.

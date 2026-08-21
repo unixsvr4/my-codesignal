@@ -1,0 +1,18 @@
+TASK NAME: Reverse Pairs
+TASK NUMBER: 56
+DESCRIPTION:
+Given an integer array `nums`, return the number of reverse pairs in the array.  
+A reverse pair is a pair `(i, j)` where `0 <= i < j < nums.length` and `nums[i] > 2 * nums[j]`.
+
+```python
+from sortedcontainers import SortedList
+
+def solution(nums):
+    sorted_list = SortedList()
+    count = 0
+    for num in reversed(nums):
+        # how many numbers already in the list are < num / 2
+        count += sorted_list.bisect_left(num / 2)
+        sorted_list.add(num)
+    return count
+```

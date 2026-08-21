@@ -1,0 +1,17 @@
+TASK NAME: Is MAC48 Address
+DESCRIPTION:
+A media access control address (MAC-48) is a string of the form `"XX-XX-XX-XX-XX-XX"`  
+where each `X` is a hexadecimal digit (0-9 or A-F).  
+Check whether the given string is a valid MAC-48 address.
+
+```python
+def solution(inputString):
+    parts = inputString.split('-')
+    if len(parts) != 6:
+        return False
+    hex_digits = set('0123456789ABCDEFabcdef')
+    for part in parts:
+        if len(part) != 2 or not all(c in hex_digits for c in part):
+            return False
+    return True
+```

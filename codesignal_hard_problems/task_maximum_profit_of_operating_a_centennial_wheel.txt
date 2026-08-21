@@ -1,0 +1,30 @@
+TASK NAME: Maximum Profit of Operating a Centennial Wheel
+TASK NUMBER: 98
+DESCRIPTION:
+You are the operator of a Centennial Wheel that has four gondolas, and each gondola has room for up to four people.  
+You are given the array `customers` and an integer `boardingCost` and integer `runningCost`.  
+Return the minimum number of rotations you need to perform so that the total profit is strictly positive. If it is impossible, return `-1`.
+
+```python
+def solution(customers, boardingCost, runningCost):
+    n = len(customers)
+    max_profit = 0
+    best_rotations = -1
+    waiting = 0
+    boarded_total = 0
+    profit = 0
+
+    for i in range(n + 100000):  # enough rotations
+        if i < n:
+            waiting += customers[i]
+        board = min(4, waiting)
+        waiting -= board
+        boarded_total += board
+        profit = boarded_total * boardingCost - (i + 1) * runningCost
+        if profit > max_profit:
+            max_profit = profit
+            best_rotations = i + 1
+        if waiting == 0 and i >= n - 1:
+            break
+    return best_rotations if max_profit > 0 else -1
+```

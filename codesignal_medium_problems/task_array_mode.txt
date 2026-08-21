@@ -1,0 +1,14 @@
+TASK NAME: Array Mode
+DESCRIPTION:
+Find the mode (most frequent element) of the array.  
+If there are multiple modes, return the smallest one.
+
+```python
+from collections import Counter
+
+def solution(a):
+    count = Counter(a)
+    max_freq = max(count.values())
+    modes = [k for k, v in count.items() if v == max_freq]
+    return min(modes)
+```

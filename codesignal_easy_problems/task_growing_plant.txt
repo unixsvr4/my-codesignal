@@ -1,0 +1,4 @@
+TASK NAME: growingPlant
+TASK ID: growing_plant
+DESCRIPTION:
+Each day a plant grows upSpeed centimeters. Each night, however, it shrinks downSpeed centimeters due to lack of water. You're given the plant's upSpeed, downSpeed, and the desiredHeight it needs to reach. Your task is to find how many days it will take for the plant to reach (or exceed) the desiredHeight.Input: upSpeed (integer), downSpeed (integer), desiredHeight (integer).Output: integer, the number of days.Constraints: 1 <= upSpeed <= 100, 0 <= downSpeed < upSpeed, 1 <= desiredHeight <= 1000.Example 1: upSpeed = 100, downSpeed = 10, desiredHeight = 910 -> Output: 10Day 1: current height = 100 (reached 100). At night, shrinks to 90.Day 2: current height = 90 + 100 = 190. At night, shrinks to 180. ...Day 10: current height = 810 + 100 = 910. Reaches desiredHeight.Example 2: upSpeed = 10, downSpeed = 9, desiredHeight = 4 -> Output: 1Day 1: current height = 10. Reaches desiredHeight.

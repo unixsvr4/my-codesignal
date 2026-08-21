@@ -1,0 +1,10 @@
+TASK NAME: Rectangle Rotation
+DESCRIPTION:
+A rectangle of size `a × b` is rotated 45 degrees around its center.  
+How many integer points (points with integer coordinates) lie strictly inside it?
+
+```python
+def solution(a, b):
+    a, b = a // 2 * 2, b // 2 * 2   # make even for simplicity of formula
+    return ((a+1) * (b+1) + a * b) // 2
+```

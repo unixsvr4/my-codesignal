@@ -1,0 +1,27 @@
+TASK NAME: getPointQuadrant
+TASK ID: point_quadrant
+DESCRIPTION:
+Given the x and y coordinates of a point, determine which quadrant it belongs to. If the point lies on an axis, return 0.
+
+Input:
+`x`: An integer representing the x-coordinate of the point.
+`y`: An integer representing the y-coordinate of the point.
+
+Output:
+An integer: 1 for Quadrant I, 2 for Quadrant II, 3 for Quadrant III, 4 for Quadrant IV, and 0 if the point is on an axis (including the origin).
+
+Constraints:
+-1000 <= `x`, `y` <= 1000
+
+Examples:
+1. For `x = 5`, `y = 3`
+   The output should be `1`.
+   Explanation: Both x and y are positive, so the point (5,3) is in Quadrant I.
+
+2. For `x = -2`, `y = 7`
+   The output should be `2`.
+   Explanation: x is negative and y is positive, so the point (-2,7) is in Quadrant II.
+
+3. For `x = 0`, `y = -4`
+   The output should be `0`.
+   Explanation: The point (0,-4) lies on the y-axis, so it's not in any quadrant.

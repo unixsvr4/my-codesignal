@@ -1,0 +1,4 @@
+TASK NAME: isLucky
+TASK ID: is_lucky
+DESCRIPTION:
+A ticket number is considered lucky if the sum of the first half of the digits is equal to the sum of the second half. Given a ticket number n, determine if it's lucky.Input: n (integer, 10 <= n <= 10^6, n has an even number of digits)Output: boolean (true if lucky, false otherwise)Example 1: n = 1230 -> true (1 + 2 = 3, 3 + 0 = 3. Since 3 == 3, it's lucky)Example 2: n = 239017 -> false (2 + 3 + 9 = 14, 0 + 1 + 7 = 8. Since 14 != 8, it's not lucky)

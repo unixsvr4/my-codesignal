@@ -1,0 +1,18 @@
+TASK NAME: variableName
+TASK ID: variable_name
+DESCRIPTION:
+Correct variable names consist only of English letters, digits and underscores and they can't start with a digit.
+Check if the given string is a correct variable name.
+
+Example:
+For name = "var_1__Int", the output should be true.
+For name = "qq-q", the output should be false. (Contains a hyphen)
+For name = "2times", the output should be false. (Starts with a digit)
+
+Input/Output:
+[input] string name
+A string consisting of English letters, digits, and underscores.
+Constraints: 1 <= name.length <= 10.
+
+[output] boolean
+true if name is a correct variable name, false otherwise.

@@ -1,0 +1,10 @@
+TASK NAME: Delete Digit
+DESCRIPTION:
+Given an integer, delete exactly one digit from it so that the resulting number is as large as possible.  
+Return that largest number.
+
+```python
+def solution(n):
+    s = str(n)
+    return max(int(s[:i] + s[i+1:]) for i in range(len(s)))
+```

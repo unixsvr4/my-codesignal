@@ -1,0 +1,9 @@
+TASK NAME: Absolute Values Sum Minimization
+DESCRIPTION:
+Given a sorted array of integers, find the element `x` that minimizes the sum of absolute differences `|a[i] - x|` for all elements.  
+If there are multiple answers, return the smallest one.
+
+```python
+def solution(a):
+    return a[(len(a) - 1) // 2]
+```

@@ -1,0 +1,17 @@
+TASK NAME: Most Frequent Digit Sum
+DESCRIPTION:
+(Already appeared earlier – here is a clean version)
+
+```python
+from collections import Counter
+
+def solution(n):
+    counts = Counter()
+    while n:
+        s = sum(int(d) for d in str(n))
+        counts[s] += 1
+        if s < 10:
+            break
+        n = s
+    return counts.most_common(1)[0][0]
+```

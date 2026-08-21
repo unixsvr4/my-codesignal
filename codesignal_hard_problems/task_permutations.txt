@@ -1,0 +1,19 @@
+TASK NAME: Permutations
+TASK NUMBER: 9
+DESCRIPTION:
+Given a list of distinct integers, return all possible permutations.
+
+```python
+def solution(nums):
+    result = []
+    def backtrack(path, remaining):
+        if not remaining:
+            result.append(path[:])
+            return
+        for i in range(len(remaining)):
+            path.append(remaining[i])
+            backtrack(path, remaining[:i] + remaining[i+1:])
+            path.pop()
+    backtrack([], nums)
+    return result
+```

@@ -1,0 +1,4 @@
+TASK NAME: addTwoDigits
+TASK ID: add_two_digits
+DESCRIPTION:
+You are given a two-digit integer n. Return the sum of its digits.Input: n (integer, 10 <= n <= 99)Output: integer (sum of digits)Example 1: n = 29 -> 11 (2 + 9 = 11)Example 2: n = 48 -> 12 (4 + 8 = 12)

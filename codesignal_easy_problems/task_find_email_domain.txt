@@ -1,0 +1,24 @@
+TASK NAME: findEmailDomain
+TASK ID: find_email_domain
+DESCRIPTION:
+An email address consists of a local part and a domain part, separated by an '@' symbol. For example, in the address "example@mail.com", "example" is the local part and "mail.com" is the domain part. Given a valid email address, find its domain part.
+
+Input/Output:
+[input] string address
+A string representing a valid email address. It is guaranteed that the address contains exactly one '@' symbol and it is not the first or last character.
+Constraints: 5 <= address.length <= 50.
+
+[output] string
+The domain part of the given email address.
+
+Example 1:
+For address = "prettyandsimple@example.com", the output should be "example.com".
+Explanation: The domain starts after the '@' symbol.
+
+Example 2:
+For address = "some.user@name.org", the output should be "name.org".
+Explanation: The domain starts after the '@' symbol.
+
+Example 3:
+For address = "a@b.c", the output should be "b.c".
+Explanation: Even with short parts, the logic remains the same.

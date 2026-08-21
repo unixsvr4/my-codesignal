@@ -1,0 +1,21 @@
+TASK NAME: Maximum Sum Circular Subarray
+TASK NUMBER: 58
+DESCRIPTION:
+Given a circular integer array `nums` of length `n`, return the maximum possible sum of a non-empty subarray of `nums`.
+
+```python
+def solution(nums):
+    def kadane(arr):
+        max_ending = max_so_far = arr[0]
+        for x in arr[1:]:
+            max_ending = max(x, max_ending + x)
+            max_so_far = max(max_so_far, max_ending)
+        return max_so_far
+
+    max_normal = kadane(nums)
+    total = sum(nums)
+    max_wrap = total + kadane([-x for x in nums])  # min subarray inverted
+    if max_wrap == 0:  # all negative
+        return max_normal
+    return max(max_normal, max_wrap)
+```

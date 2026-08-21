@@ -1,0 +1,4 @@
+TASK NAME: sumUpNumbers
+TASK ID: sum_up_numbers
+DESCRIPTION:
+Given a string 'inputString', find the sum of all numbers appearing in it. A number is a sequence of one or more consecutive digits.Example:For 'inputString = "2 apples, 12 oranges"', the output should be 'sumUpNumbers(inputString) = 14'.The numbers are '2' and '12'. Their sum is '2 + 12 = 14'.For 'inputString = "hello world"', the output should be 'sumUpNumbers(inputString) = 0'.There are no numbers in the string.Input/Output:* [input] string inputString'0 <= inputString.length <= 1000'* [output] integerThe sum of all numbers in the 'inputString'.

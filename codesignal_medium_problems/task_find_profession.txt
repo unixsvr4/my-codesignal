@@ -1,0 +1,14 @@
+TASK NAME: Find Profession
+DESCRIPTION:
+Consider a family tree of professions where the root is an Engineer.  
+Children alternate professions according to a fixed rule.  
+Given a level and position, return the profession of that person.
+
+```python
+def solution(level, pos):
+    # 1-based position
+    # Every time we go left we keep the same profession, right we flip
+    # Counting the number of right moves (bits set in pos-1) tells us the flips
+    flips = bin(pos - 1).count('1')
+    return "Engineer" if flips % 2 == 0 else "Doctor"
+```

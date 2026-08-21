@@ -1,0 +1,27 @@
+TASK NAME: N-Queens
+TASK NUMBER: 10
+DESCRIPTION:
+Place `n` queens on an `n × n` chessboard so that no two queens attack each other. Return all distinct solutions (board configurations).
+
+```python
+def solution(n):
+    result = []
+    def is_safe(board, row, col):
+        for i in range(row):
+            if board[i] == col or board[i] - i == col - row or board[i] + i == col + row:
+                return False
+        return True
+    
+    def backtrack(row, board):
+        if row == n:
+            result.append(['.' * c + 'Q' + '.' * (n - c - 1) for c in board])
+            return
+        for col in range(n):
+            if is_safe(board, row, col):
+                board[row] = col
+                backtrack(row + 1, board)
+                board[row] = -1
+    
+    backtrack(0, [-1] * n)
+    return result
+```

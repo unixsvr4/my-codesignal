@@ -1,0 +1,18 @@
+TASK NAME: Numbers Grouping
+DESCRIPTION:
+Given an array of integers, group them into the smallest number of groups such that the difference between the maximum and minimum in each group is ≤ 1.  
+Return the number of groups needed.
+
+```python
+def solution(a):
+    from collections import Counter
+    count = Counter(a)
+    groups = 0
+    for num in sorted(count):
+        while count[num] > 0:
+            groups += 1
+            count[num] -= 1
+            if count[num + 1] > 0:
+                count[num + 1] -= 1
+    return groups
+```

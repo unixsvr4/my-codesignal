@@ -1,0 +1,10 @@
+TASK NAME: Sum of Two
+DESCRIPTION:
+Given two arrays `a` and `b` and a target `v`,  
+check whether there exist one element from `a` and one element from `b` that sum to `v`.
+
+```python
+def solution(a, b, v):
+    set_b = set(b)
+    return any(v - x in set_b for x in a)
+```

@@ -1,0 +1,18 @@
+TASK NAME: Maximum Length of Pair Chain
+TASK NUMBER: 33
+DESCRIPTION:
+You are given `n` pairs of numbers. In every pair, the first number is always smaller than the second.  
+A pair `(c, d)` can follow `(a, b)` if `b < c`.  
+Return the longest chain you can form.
+
+```python
+def solution(pairs):
+    pairs.sort(key=lambda x: x[1])
+    current_end = float('-inf')
+    count = 0
+    for start, end in pairs:
+        if start > current_end:
+            count += 1
+            current_end = end
+    return count
+```

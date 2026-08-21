@@ -1,0 +1,9 @@
+TASK NAME: Delete Digit (already shown earlier – improved version kept for reference)
+DESCRIPTION:
+Given an integer, delete exactly one digit so that the resulting number is maximized.
+
+```python
+def solution(n):
+    s = str(n)
+    return max(int(s[:i] + s[i+1:]) for i in range(len(s)))
+```

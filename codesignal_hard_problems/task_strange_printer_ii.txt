@@ -1,0 +1,55 @@
+TASK NAME: Strange Printer II
+TASK NUMBER: 92
+DESCRIPTION:
+There is a strange printer with the following two special requirements:  
+- On each turn, the printer will print a rectangular pattern of a single color on the grid.  
+- Once a color is printed, it can never be printed again.  
+Given a `m x n` matrix `targetGrid`, return `true` if it is possible to print the matrix, otherwise return `false`.
+
+```python
+from collections import defaultdict, deque
+
+def solution(targetGrid):
+    m, n = len(targetGrid), len(targetGrid[0])
+    color_pos = defaultdict(list)
+    for i in range(m):
+        for j in range(n):
+            color_pos[targetGrid[i][j]].append((i, j))
+
+    # For each color, find the bounding rectangle
+    bounds = {}
+    for color, positions in color_pos.items():
+        min_r = min(r for r, c in positions)
+        max_r = max(r for r, c in positions)
+        min_c = min(c for r, c in positions)
+        max_c = max(c for r, c in positions)
+        bounds[color] = (min_r, max_r, min_c, max_c)
+
+    # Build dependency graph: color A must be printed before color B if B appears inside A's rectangle
+    graph = defaultdict(set)
+    indegree = defaultdict(int)
+    colors = list(color_pos.keys())
+
+    for c1 in colors:
+        min_r, max_r, min_c, max_c = bounds[c1]
+        for r in range(min_r, max_r + 1):
+            for c in range(min_c, max_c + 1):
+                c2 = targetGrid[r][c]
+                if c2 != c1:
+                    if c1 not in graph[c2]:
+                        graph[c2].add(c1)
+                        indegree[c1] += 1
+
+    # Topological sort
+    queue = deque([c for c in colors if indegree[c] == 0])
+    count = 0
+    while queue:
+        c = queue.popleft()
+        count += 1
+        for nei in graph[c]:
+            indegree[nei] -= 1
+            if indegree[nei] == 0:
+                queue.append(nei)
+
+    return count == len(colors)
+```

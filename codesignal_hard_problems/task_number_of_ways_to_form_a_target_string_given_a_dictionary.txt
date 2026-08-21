@@ -1,0 +1,31 @@
+TASK NAME: Number of Ways to Form a Target String Given a Dictionary
+TASK NUMBER: 100
+DESCRIPTION:
+You are given a list of strings of the same length `words` and a string `target`.  
+Your task is to form `target` using the given `words` under these rules:  
+- The first character of `target` must be chosen from the first character of one of the words.  
+- The second character of `target` must be chosen from the second character of one of the words, and so on.  
+- A character from a word can only be used once.  
+Return the number of ways to form `target` modulo `10^9 + 7`.
+
+```python
+from collections import Counter
+
+def solution(words, target):
+    MOD = 10**9 + 7
+    m, n = len(words[0]), len(target)
+    # count[i][c] = how many words have character c at position i
+    count = [Counter() for _ in range(m)]
+    for word in words:
+        for i, c in enumerate(word):
+            count[i][c] += 1
+
+    dp = [0] * (n + 1)
+    dp[0] = 1
+
+    for i in range(m):
+        for j in range(n - 1, -1, -1):
+            dp[j + 1] = (dp[j + 1] + dp[j] * count[i][target[j]]) % MOD
+
+    return dp[n]
+```

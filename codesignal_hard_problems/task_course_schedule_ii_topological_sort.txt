@@ -1,0 +1,30 @@
+TASK NAME: Course Schedule II (Topological Sort)
+TASK NUMBER: 19
+DESCRIPTION:
+There are a total of `numCourses` courses labeled from `0` to `numCourses - 1`.  
+You are given an array `prerequisites` where `prerequisites[i] = [ai, bi]` indicates that you must take course `bi` first if you want to take course `ai`.  
+Return the ordering of courses you should take to finish all courses. If there are many valid answers, return any of them. If it is impossible, return an empty array.
+
+```python
+from collections import defaultdict, deque
+
+def solution(numCourses, prerequisites):
+    graph = defaultdict(list)
+    indegree = [0] * numCourses
+    for a, b in prerequisites:
+        graph[b].append(a)
+        indegree[a] += 1
+
+    queue = deque([i for i in range(numCourses) if indegree[i] == 0])
+    order = []
+
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+        for nei in graph[node]:
+            indegree[nei] -= 1
+            if indegree[nei] == 0:
+                queue.append(nei)
+
+    return order if len(order) == numCourses else []
+```

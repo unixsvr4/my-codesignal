@@ -1,0 +1,4 @@
+TASK NAME: reachNextLevel
+TASK ID: reach_next_level
+DESCRIPTION:
+You are playing a game and your current experience is experience. To reach the next level, you need at least threshold experience. You just completed a mission that gives you reward experience. Determine if you will reach the next level after gaining the reward.Input: experience (integer, 3 <= experience <= 250), threshold (integer, 5 <= threshold <= 300), reward (integer, 2 <= reward <= 100)Output: boolean (true if next level reached, false otherwise)Example 1: experience = 10, threshold = 15, reward = 5 -> true (10 + 5 = 15, which is >= 15)Example 2: experience = 10, threshold = 15, reward = 4 -> false (10 + 4 = 14, which is < 15)

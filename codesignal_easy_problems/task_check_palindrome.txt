@@ -1,0 +1,16 @@
+TASK NAME: checkPalindrome
+TASK ID: check_palindrome
+DESCRIPTION:
+Given the string, check if it is a palindrome. A palindrome is a word, phrase, or sequence that reads the same backwards as forwards, e.g., madam or nurses run.
+
+Example:
+For inputString = "aabaa", the output should be true.
+For inputString = "abac", the output should be false.
+
+Input/Output:
+[input] string inputString
+A non-empty string consisting of lowercase English letters.
+Constraints: 1 <= inputString.length <= 10^5.
+
+[output] boolean
+true if inputString is a palindrome, false otherwise.

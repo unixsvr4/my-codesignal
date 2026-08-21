@@ -1,0 +1,51 @@
+TASK NAME: Maximum Candies You Can Get from Boxes
+TASK NUMBER: 91
+DESCRIPTION:
+You have `n` boxes labeled from `0` to `n - 1`. You are given four arrays `status`, `candies`, `keys`, `containedBoxes` where:  
+- `status[i]` is 1 if box `i` is open, 0 if locked.  
+- `candies[i]` is the number of candies in box `i`.  
+- `keys[i]` is a list of the labels of the boxes you can open after opening box `i`.  
+- `containedBoxes[i]` is a list of the labels of the boxes you will find inside box `i`.  
+You are also given an array `initialBoxes` containing the labels of the boxes you initially have.  
+Return the maximum number of candies you can get following the rules.
+
+```python
+from collections import deque
+
+def solution(status, candies, keys, containedBoxes, initialBoxes):
+    n = len(status)
+    has_box = [False] * n
+    has_key = [False] * n
+    opened = [False] * n
+    queue = deque()
+    total = 0
+
+    for b in initialBoxes:
+        has_box[b] = True
+        if status[b] == 1:
+            queue.append(b)
+
+    while queue:
+        box = queue.popleft()
+        if opened[box]:
+            continue
+        opened[box] = True
+        total += candies[box]
+
+        for k in keys[box]:
+            has_key[k] = True
+            if has_box[k] and not opened[k]:
+                queue.append(k)
+
+        for b in containedBoxes[box]:
+            has_box[b] = True
+            if (status[b] == 1 or has_key[b]) and not opened[b]:
+                queue.append(b)
+
+        # also check previously found locked boxes that we now have keys for
+        for i in range(n):
+            if has_box[i] and has_key[i] and not opened[i]:
+                queue.append(i)
+
+    return total
+```

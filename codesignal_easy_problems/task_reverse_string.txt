@@ -1,0 +1,16 @@
+TASK NAME: reverseString
+TASK ID: reverse_string
+DESCRIPTION:
+Given a string, return a new string with the characters in reverse order.
+
+Example:
+For inputString = "hello", the output should be "olleh".
+For inputString = "world", the output should be "dlrow".
+
+Input/Output:
+[input] string inputString
+A string consisting of printable ASCII characters.
+Constraints: 0 <= inputString.length <= 10^5.
+
+[output] string
+The reversed string.

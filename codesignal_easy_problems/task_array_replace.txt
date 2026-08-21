@@ -1,0 +1,4 @@
+TASK NAME: arrayReplace
+TASK ID: array_replace
+DESCRIPTION:
+Given an array of integers 'inputArray', replace all occurrences of 'elemToReplace' with 'substitutionElem'.Example:For 'inputArray = [1, 2, 1], elemToReplace = 1, substitutionElem = 3', the output should be 'arrayReplace(inputArray, elemToReplace, substitutionElem) = [3, 2, 3]'.All occurrences of '1' are replaced with '3'.For 'inputArray = [1, 2, 3, 2, 1], elemToReplace = 2, substitutionElem = 5', the output should be 'arrayReplace(inputArray, elemToReplace, substitutionElem) = [1, 5, 3, 5, 1]'.All occurrences of '2' are replaced with '5'.Input/Output:* [input] array.integer inputArray'1 <= inputArray.length <= 1000''0 <= inputArray[i] <= 1000'* [input] integer elemToReplace'0 <= elemToReplace <= 1000'* [input] integer substitutionElem'0 <= substitutionElem <= 1000'* [output] array.integerThe modified 'inputArray'.

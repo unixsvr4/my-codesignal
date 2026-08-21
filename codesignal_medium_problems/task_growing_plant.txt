@@ -1,0 +1,18 @@
+TASK NAME: Growing Plant
+DESCRIPTION:
+A plant grows `upSpeed` meters during the day and shrinks `downSpeed` meters at night.  
+How many days will it take to reach at least `desiredHeight`?
+
+```python
+def solution(upSpeed, downSpeed, desiredHeight):
+    if upSpeed >= desiredHeight:
+        return 1
+    height = 0
+    days = 0
+    while True:
+        days += 1
+        height += upSpeed
+        if height >= desiredHeight:
+            return days
+        height -= downSpeed
+```

@@ -1,0 +1,10 @@
+TASK NAME: First Digit
+DESCRIPTION:
+Find the leftmost digit that appears in the given string.
+
+```python
+def solution(inputString):
+    for char in inputString:
+        if char.isdigit():
+            return char
+```

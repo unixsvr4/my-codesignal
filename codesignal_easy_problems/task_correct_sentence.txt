@@ -1,0 +1,24 @@
+TASK NAME: correctSentence
+TASK ID: correct_sentence
+DESCRIPTION:
+Given a sentence, correct its capitalization and punctuation. Specifically, ensure that the first letter of the sentence is capitalized, and the sentence ends with a single period ('.'). If the sentence already ends with a period, do not add another one. If it ends with other punctuation, replace it with a period.
+
+Input/Output:
+[input] string sentence
+A string representing a sentence. It may contain letters, spaces, and common punctuation marks ('.', '!', '?').
+Constraints: 1 <= sentence.length <= 100.
+
+[output] string
+The corrected sentence.
+
+Example 1:
+For sentence = "hello, world", the output should be "Hello, world.".
+Explanation: 'h' is capitalized, and a period is added at the end.
+
+Example 2:
+For sentence = "i love CodeSignal!", the output should be "I love CodeSignal.".
+Explanation: 'i' is capitalized, and '!' is replaced by '.'.
+
+Example 3:
+For sentence = "This is a test.", the output should be "This is a test.".
+Explanation: The sentence is already correctly capitalized and ends with a period.

@@ -1,0 +1,25 @@
+TASK NAME: isSubsequence
+TASK ID: is_subsequence
+DESCRIPTION:
+Given two strings s and t, return true if s is a subsequence of t, or false otherwise.
+A subsequence of a string is a new string that is formed from the original string by deleting some (or none) of the characters without disturbing the relative positions of the remaining characters. (i.e., "ace" is a subsequence of "abcde" while "aec" is not).
+
+Example:
+For s = "ace" and t = "abcde", the output should be true.
+Explanation: We can delete 'b' and 'd' from 'abcde' to get 'ace'.
+For s = "ahg" and t = "abcde", the output should be false.
+Explanation: 'h' and 'g' do not appear in 'abcde' in the correct relative order.
+For s = "" and t = "abcde", the output should be true.
+Explanation: An empty string is a subsequence of any string.
+
+Input/Output:
+[input] string s
+A string consisting only of lowercase English letters.
+Constraints: 0 <= s.length <= 100.
+
+[input] string t
+A string consisting only of lowercase English letters.
+Constraints: 0 <= t.length <= 10^4.
+
+[output] boolean
+true if s is a subsequence of t, false otherwise.

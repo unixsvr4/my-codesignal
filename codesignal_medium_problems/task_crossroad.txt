@@ -1,0 +1,14 @@
+TASK NAME: Crossroad
+DESCRIPTION:
+There are `n` cars approaching a crossroad. Each car has a direction (N, S, E, W).  
+Cars coming from opposite directions do not collide. Cars coming from perpendicular directions may collide.  
+Return the number of pairs of cars that can collide.
+
+```python
+from collections import Counter
+
+def solution(directions):
+    count = Counter(directions)
+    return (count['N'] * count['E'] + count['N'] * count['W'] +
+            count['S'] * count['E'] + count['S'] * count['W'])
+```

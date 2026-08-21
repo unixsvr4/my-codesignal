@@ -1,0 +1,33 @@
+TASK NAME: Delete From BST
+DESCRIPTION:
+Given a Binary Search Tree and a list of values to delete,  
+delete all those values from the tree and return the new root.
+
+```python
+def solution(root, values_to_delete):
+    to_delete = set(values_to_delete)
+
+    def delete_node(node, key):
+        if not node:
+            return None
+        if key < node.value:
+            node.left = delete_node(node.left, key)
+        elif key > node.value:
+            node.right = delete_node(node.right, key)
+        else:
+            if not node.left:
+                return node.right
+            if not node.right:
+                return node.left
+            # both children exist – replace with min of right subtree
+            min_node = node.right
+            while min_node.left:
+                min_node = min_node.left
+            node.value = min_node.value
+            node.right = delete_node(node.right, min_node.value)
+        return node
+
+    for val in to_delete:
+        root = delete_node(root, val)
+    return root
+```

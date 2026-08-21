@@ -1,0 +1,21 @@
+TASK NAME: Grouping Dishes
+DESCRIPTION:
+Given a list of dishes and their ingredients, return a list of ingredients that appear in at least 2 dishes,  
+together with the sorted list of dishes that contain them.
+
+```python
+from collections import defaultdict
+
+def solution(dishes):
+    ingredient_to_dishes = defaultdict(list)
+    for dish in dishes:
+        name = dish[0]
+        for ing in dish[1:]:
+            ingredient_to_dishes[ing].append(name)
+
+    result = []
+    for ing in sorted(ingredient_to_dishes):
+        if len(ingredient_to_dishes[ing]) >= 2:
+            result.append([ing] + sorted(ingredient_to_dishes[ing]))
+    return result
+```

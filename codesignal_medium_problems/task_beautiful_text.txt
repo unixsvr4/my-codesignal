@@ -1,0 +1,17 @@
+TASK NAME: Beautiful Text
+DESCRIPTION:
+You are given a string consisting of digits and a number `k`.  
+Find the smallest number that can be obtained by removing exactly `k` digits (order of remaining digits must be preserved).
+
+```python
+def solution(number, k):
+    stack = []
+    for digit in number:
+        while stack and k > 0 and stack[-1] > digit:
+            stack.pop()
+            k -= 1
+        stack.append(digit)
+    # remove remaining k digits from the end
+    final = stack[:-k] if k else stack
+    return ''.join(final).lstrip('0') or '0'
+```

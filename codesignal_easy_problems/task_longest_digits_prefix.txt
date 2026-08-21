@@ -1,0 +1,4 @@
+TASK NAME: longestDigitsPrefix
+TASK ID: longest_digits_prefix
+DESCRIPTION:
+Given a string 'inputString', find the longest prefix that consists of only digits.Example:For 'inputString = "123aa1"', the output should be 'longestDigitsPrefix(inputString) = "123"'.The prefix "123" consists only of digits. "123a" does not.For 'inputString = "0123456789"', the output should be 'longestDigitsPrefix(inputString) = "0123456789"'.The entire string is a prefix of digits.For 'inputString = "abc"', the output should be 'longestDigitsPrefix(inputString) = ""'.There are no digits at the beginning of the string.Input/Output:* [input] string inputString'0 <= inputString.length <= 100'* [output] stringThe longest prefix of 'inputString' consisting of only digits.

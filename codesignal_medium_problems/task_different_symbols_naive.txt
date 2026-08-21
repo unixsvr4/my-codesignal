@@ -1,0 +1,8 @@
+TASK NAME: Different Symbols Naive
+DESCRIPTION:
+Given a string, return the number of different characters in it.
+
+```python
+def solution(s):
+    return len(set(s))
+```

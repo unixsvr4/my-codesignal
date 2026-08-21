@@ -1,0 +1,4 @@
+TASK NAME: largestNumber
+TASK ID: largest_number
+DESCRIPTION:
+Given an integer n, return the largest number that contains exactly n digits.Input: n (integer, 1 <= n <= 7)Output: integer (the largest n-digit number)Example 1: n = 2 -> 99 (The largest 2-digit number is 99)Example 2: n = 1 -> 9 (The largest 1-digit number is 9)

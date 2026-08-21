@@ -1,0 +1,20 @@
+TASK NAME: Reverse Parentheses
+DESCRIPTION:
+Given a string `s` that consists of lowercase English letters and the characters `(` and `)`, reverse the substrings inside every pair of matching parentheses (including nested ones), then remove all parentheses.  
+Return the resulting string.
+
+```python
+def solution(s):
+    stack = []
+    for c in s:
+        if c == ')':
+            reversed_part = []
+            while stack and stack[-1] != '(':
+                reversed_part.append(stack.pop())
+            if stack:
+                stack.pop()  # remove the '('
+            stack.extend(reversed_part)
+        else:
+            stack.append(c)
+    return ''.join(stack)
+```

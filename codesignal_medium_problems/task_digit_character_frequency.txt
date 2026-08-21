@@ -1,0 +1,15 @@
+TASK NAME: Digit Character Frequency
+DESCRIPTION:
+Given a string consisting of digits and letters, return the character (digit or letter) that appears most frequently.  
+If there is a tie, return the one that appears first in the string.
+
+```python
+from collections import Counter
+
+def solution(s):
+    count = Counter(s)
+    max_freq = max(count.values())
+    for c in s:
+        if count[c] == max_freq:
+            return c
+```

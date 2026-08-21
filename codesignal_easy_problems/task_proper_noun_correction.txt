@@ -1,0 +1,24 @@
+TASK NAME: properNounCorrection
+TASK ID: proper_noun_correction
+DESCRIPTION:
+Proper nouns, such as names of people, places, or organizations, are typically capitalized. Given a string representing a proper noun, correct its capitalization by ensuring the first letter is uppercase and all subsequent letters are lowercase.
+
+Input/Output:
+[input] string noun
+A string consisting of English letters only.
+Constraints: 1 <= noun.length <= 100.
+
+[output] string
+The corrected proper noun.
+
+Example 1:
+For noun = "pARiS", the output should be "Paris".
+Explanation: 'P' becomes uppercase, 'A', 'R', 'I', 'S' become lowercase.
+
+Example 2:
+For noun = "john", the output should be "John".
+Explanation: 'j' becomes uppercase, 'o', 'h', 'n' remain lowercase.
+
+Example 3:
+For noun = "CodeSignal", the output should be "Codesignal".
+Explanation: 'C' remains uppercase, 'o', 'd', 'e', 'S', 'i', 'g', 'n', 'a', 'l' become lowercase. Note that 'S' becomes lowercase.

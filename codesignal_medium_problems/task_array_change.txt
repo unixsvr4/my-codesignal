@@ -1,0 +1,15 @@
+TASK NAME: Array Change
+DESCRIPTION:
+You are given an array of integers. In one move you can increase any element by 1.  
+Find the minimum number of moves required to make the array strictly increasing.
+
+```python
+def solution(inputArray):
+    moves = 0
+    for i in range(1, len(inputArray)):
+        if inputArray[i] <= inputArray[i - 1]:
+            needed = inputArray[i - 1] - inputArray[i] + 1
+            inputArray[i] += needed
+            moves += needed
+    return moves
+```

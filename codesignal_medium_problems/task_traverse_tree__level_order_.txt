@@ -1,0 +1,21 @@
+TASK NAME: Traverse Tree (Level Order)
+DESCRIPTION:
+Given a binary tree, return the values of its nodes level by level (left to right).
+
+```python
+from collections import deque
+
+def solution(root):
+    if not root:
+        return []
+    result = []
+    queue = deque([root])
+    while queue:
+        node = queue.popleft()
+        result.append(node.value)
+        if node.left:
+            queue.append(node.left)
+        if node.right:
+            queue.append(node.right)
+    return result
+```

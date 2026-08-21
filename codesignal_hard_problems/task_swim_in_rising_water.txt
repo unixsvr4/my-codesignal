@@ -1,0 +1,28 @@
+TASK NAME: Swim in Rising Water
+TASK NUMBER: 74
+DESCRIPTION:
+On an `n x n` grid, each square grid[i][j] represents the elevation at that point `(i, j)`.  
+You start at the top-left square and want to reach the bottom-right square.  
+You can swim from a square to another 4-directionally adjacent square if and only if the elevation of both squares individually are at most `t`.  
+You can swim infinite distance in zero time. Of course, you must stay within the boundaries of the grid during your swim.  
+Return the least time until you can reach the bottom-right square.
+
+```python
+import heapq
+
+def solution(grid):
+    n = len(grid)
+    pq = [(grid[0][0], 0, 0)]  # time, row, col
+    visited = set([(0, 0)])
+
+    while pq:
+        t, r, c = heapq.heappop(pq)
+        if r == n-1 and c == n-1:
+            return t
+        for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < n and 0 <= nc < n and (nr, nc) not in visited:
+                visited.add((nr, nc))
+                heapq.heappush(pq, (max(t, grid[nr][nc]), nr, nc))
+    return -1
+```

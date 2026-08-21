@@ -1,0 +1,9 @@
+TASK NAME: Message From Binary Code
+DESCRIPTION:
+You are given a binary string representing a message encoded with 8-bit ASCII.  
+Decode it back into the original string.
+
+```python
+def solution(code):
+    return ''.join(chr(int(code[i:i+8], 2)) for i in range(0, len(code), 8))
+```

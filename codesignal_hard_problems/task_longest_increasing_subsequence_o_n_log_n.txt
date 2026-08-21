@@ -1,0 +1,18 @@
+TASK NAME: Longest Increasing Subsequence (O(n log n))
+TASK NUMBER: 1
+DESCRIPTION:
+Given an integer array, return the length of the longest strictly increasing subsequence.
+
+```python
+import bisect
+
+def solution(nums):
+    tails = []
+    for num in nums:
+        idx = bisect.bisect_left(tails, num)
+        if idx == len(tails):
+            tails.append(num)
+        else:
+            tails[idx] = num
+    return len(tails)
+```

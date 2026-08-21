@@ -1,0 +1,4 @@
+TASK NAME: unionOfArrays
+TASK ID: union_of_arrays
+DESCRIPTION:
+Given two arrays of integers arr1 and arr2, return a new array containing all unique elements from both arrays. The order of elements in the output array does not matter.Input: Two arrays of integers, arr1 and arr2.Output: An array of integers representing the union of arr1 and arr2, with no duplicate elements.Constraints: 1 <= arr1.length, arr2.length <= 1000, 0 <= arr1[i], arr2[i] <= 1000.Example 1:Input: arr1 = [1, 2, 3], arr2 = [3, 4, 5]Output: [1, 2, 3, 4, 5] (order may vary)Explanation: The unique elements from both arrays combined are 1, 2, 3, 4, 5.Example 2:Input: arr1 = [10, 20], arr2 = [10, 20, 30]Output: [10, 20, 30] (order may vary)Explanation: The unique elements are 10, 20, 30.

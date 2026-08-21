@@ -1,0 +1,12 @@
+TASK NAME: Elections Winners
+DESCRIPTION:
+Given an array of current vote counts for candidates and an integer `k` (the number of remaining votes),  
+return how many candidates still have a chance to become the unique winner if they receive some of the remaining votes.
+
+```python
+def solution(votes, k):
+    max_votes = max(votes)
+    if k == 0:
+        return 1 if votes.count(max_votes) == 1 else 0
+    return sum(1 for v in votes if v + k > max_votes)
+```

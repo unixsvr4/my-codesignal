@@ -1,0 +1,28 @@
+TASK NAME: isMAC48Address
+TASK ID: is_mac48_address
+DESCRIPTION:
+A media access control address (MAC address) is a unique identifier assigned to network interfaces for communications within a network segment. The most common format for MAC addresses is six groups of two hexadecimal digits (0-9, A-F), separated by hyphens. For example, "01-23-45-67-89-AB" is a valid MAC-48 address. Given a string, check if it's a valid MAC-48 address.
+
+Input/Output:
+[input] string inputString
+A string representing a potential MAC-48 address.
+Constraints: 1 <= inputString.length <= 20.
+
+[output] boolean
+True if inputString is a valid MAC-48 address, false otherwise.
+
+Example 1:
+For inputString = "00-1B-63-84-45-E6", the output should be true.
+Explanation: All six groups consist of two valid hexadecimal digits separated by hyphens.
+
+Example 2:
+For inputString = "Z1-1B-63-84-45-E6", the output should be false.
+Explanation: 'Z' is not a valid hexadecimal digit.
+
+Example 3:
+For inputString = "00-1B-63-84-45-E", the output should be false.
+Explanation: The last group has only one digit.
+
+Example 4:
+For inputString = "00-1B-63-84-45-E6-", the output should be false.
+Explanation: The string ends with a hyphen.

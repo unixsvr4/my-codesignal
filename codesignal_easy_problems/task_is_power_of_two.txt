@@ -1,0 +1,4 @@
+TASK NAME: isPowerOfTwo
+TASK ID: is_power_of_two
+DESCRIPTION:
+Given an integer n, return true if it is a power of two. Otherwise, return false. An integer n is a power of two if there exists an integer x such that n == 2^x.Input: n (integer).Output: boolean.Constraints: -2^31 <= n <= 2^31 - 1.Example 1: n = 1 -> Output: true (2^0 = 1)Example 2: n = 16 -> Output: true (2^4 = 16)Example 3: n = 3 -> Output: falseExample 4: n = 0 -> Output: false (0 is not a power of two)Example 5: n = -2 -> Output: false (Negative numbers are not powers of two)

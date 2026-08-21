@@ -1,0 +1,9 @@
+TASK NAME: Adjacent Elements Product (medium variant)
+DESCRIPTION:
+Find the maximal product of adjacent elements **after** you are allowed to rearrange the array in any order.
+
+```python
+def solution(inputArray):
+    inputArray.sort()
+    return max(inputArray[0] * inputArray[1], inputArray[-1] * inputArray[-2])
+```

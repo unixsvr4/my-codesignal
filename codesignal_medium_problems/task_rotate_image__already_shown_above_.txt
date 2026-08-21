@@ -1,0 +1,20 @@
+TASK NAME: Rotate Image (already shown above)
+DESCRIPTION:
+### 72. Is Crypt Solution
+A cryptarithm is a mathematical equation where each letter represents a different digit.  
+Given a cryptarithm as an array of words and a solution mapping, check whether the solution is correct.
+
+```python
+def solution(crypt, solution):
+    mapping = {k: v for k, v in solution}
+    
+    def to_number(word):
+        if mapping[word[0]] == '0' and len(word) > 1:
+            return None  # leading zero
+        return int(''.join(mapping[c] for c in word))
+    
+    nums = [to_number(w) for w in crypt]
+    if None in nums:
+        return False
+    return nums[0] + nums[1] == nums[2]
+```

@@ -1,0 +1,15 @@
+TASK NAME: Are Similar
+DESCRIPTION:
+Two arrays are called similar if one can be obtained from the other by swapping at most one pair of elements in one of the arrays.  
+Given two arrays `a` and `b`, check whether they are similar.
+
+```python
+def solution(a, b):
+    if a == b:
+        return True
+    differences = [i for i in range(len(a)) if a[i] != b[i]]
+    if len(differences) != 2:
+        return False
+    i, j = differences
+    return a[i] == b[j] and a[j] == b[i]
+```

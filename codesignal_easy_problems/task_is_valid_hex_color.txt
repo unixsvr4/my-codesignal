@@ -1,0 +1,28 @@
+TASK NAME: isValidHexColor
+TASK ID: is_valid_hex_color
+DESCRIPTION:
+In web development, colors are often represented using hexadecimal codes. A common format is a 6-digit hexadecimal number prefixed with a '#' symbol, like "#RRGGBB", where RR, GG, and BB are two-digit hexadecimal numbers representing the red, green, and blue components respectively. Each hexadecimal digit can be 0-9 or A-F (case-insensitive). Given a string, determine if it represents a valid 6-digit hexadecimal color code.
+
+Input/Output:
+[input] string colorCode
+A string representing a potential hex color code.
+Constraints: 1 <= colorCode.length <= 10.
+
+[output] boolean
+True if colorCode is a valid 6-digit hex color, false otherwise.
+
+Example 1:
+For colorCode = "#FF00AA", the output should be true.
+Explanation: It starts with '#', followed by 6 valid hexadecimal digits.
+
+Example 2:
+For colorCode = "#ff00aa", the output should be true.
+Explanation: Hexadecimal digits are case-insensitive.
+
+Example 3:
+For colorCode = "#F0A", the output should be false.
+Explanation: It has only 3 hexadecimal digits, not 6.
+
+Example 4:
+For colorCode = "#G00000", the output should be false.
+Explanation: 'G' is not a valid hexadecimal digit.

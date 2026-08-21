@@ -1,0 +1,4 @@
+TASK NAME: extraNumber
+TASK ID: find_extra_number
+DESCRIPTION:
+You are given three integers a, b, and c, two of which are equal to each other. Return the value of the third integer.Input: a (integer, -10^9 <= a <= 10^9), b (integer, -10^9 <= b <= 10^9), c (integer, -10^9 <= c <= 10^9)Output: integer (the unique number)Example 1: a = 2, b = 7, c = 2 -> 7 (2 and 2 are equal, 7 is the extra number)Example 2: a = 1, b = 1, c = 10 -> 10 (1 and 1 are equal, 10 is the extra number)

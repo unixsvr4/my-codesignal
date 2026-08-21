@@ -1,0 +1,24 @@
+TASK NAME: Is Subtree
+DESCRIPTION:
+Check whether one binary tree is a subtree of another binary tree.
+
+```python
+def solution(t1, t2):
+    if not t2:
+        return True
+    if not t1:
+        return False
+
+    def is_same(a, b):
+        if not a and not b:
+            return True
+        if not a or not b:
+            return False
+        return (a.value == b.value and
+                is_same(a.left, b.left) and
+                is_same(a.right, b.right))
+
+    return (is_same(t1, t2) or
+            solution(t1.left, t2) or
+            solution(t1.right, t2))
+```

@@ -1,0 +1,39 @@
+TASK NAME: Nearest Greater
+DESCRIPTION:
+For each element, find the nearest greater element to its left **or** right (the closer one; if tie prefer left).  
+Return the indices of those nearest greater elements (or `-1` if none).
+
+```python
+def solution(a):
+    n = len(a)
+    result = [-1] * n
+    stack = []
+
+    # Next greater to the right
+    right = [-1] * n
+    for i in range(n):
+        while stack and a[stack[-1]] < a[i]:
+            right[stack.pop()] = i
+        stack.append(i)
+
+    # Next greater to the left
+    left = [-1] * n
+    stack = []
+    for i in range(n-1, -1, -1):
+        while stack and a[stack[-1]] < a[i]:
+            left[stack.pop()] = i
+        stack.append(i)
+
+    for i in range(n):
+        l, r = left[i], right[i]
+        if l == -1 and r == -1:
+            result[i] = -1
+        elif l == -1:
+            result[i] = r
+        elif r == -1:
+            result[i] = l
+        else:
+            result[i] = l if i - l <= r - i else r
+
+    return result
+```

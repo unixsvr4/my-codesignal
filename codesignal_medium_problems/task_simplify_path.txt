@@ -1,0 +1,17 @@
+TASK NAME: Simplify Path
+DESCRIPTION:
+Given an absolute Unix-style path, simplify it (resolve `".."` and `"."` and remove extra slashes).
+
+```python
+def solution(path):
+    stack = []
+    for part in path.split('/'):
+        if part == '' or part == '.':
+            continue
+        if part == '..':
+            if stack:
+                stack.pop()
+        else:
+            stack.append(part)
+    return '/' + '/'.join(stack)
+```

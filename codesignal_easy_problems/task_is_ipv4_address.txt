@@ -1,0 +1,28 @@
+TASK NAME: isIPv4Address
+TASK ID: is_ipv4_address
+DESCRIPTION:
+An IP address is a numerical label assigned to each device connected to a computer network that uses the Internet Protocol for communication. There are two main IP protocols: IPv4 and IPv6. One of the most common formats for IPv4 addresses is a string of four decimal numbers separated by dots, where each number is between 0 and 255 inclusive. For example, "172.16.254.1" is a valid IPv4 address, but "172.16.254.256" is not. Given a string, find out if it's a valid IPv4 address.
+
+Input/Output:
+[input] string inputString
+A string of characters representing a potential IPv4 address.
+Constraints: 1 <= inputString.length <= 30.
+
+[output] boolean
+True if inputString is a valid IPv4 address, false otherwise.
+
+Example 1:
+For inputString = "172.16.254.1", the output should be true.
+Explanation: All four parts are valid numbers between 0 and 255.
+
+Example 2:
+For inputString = "172.316.254.1", the output should be false.
+Explanation: The second part, "316", is greater than 255.
+
+Example 3:
+For inputString = ".254.255.0", the output should be false.
+Explanation: The first part is empty.
+
+Example 4:
+For inputString = "1.1.1.1a", the output should be false.
+Explanation: The last part contains a non-digit character 'a'.

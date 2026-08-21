@@ -1,0 +1,17 @@
+TASK NAME: Jump Game II
+TASK NUMBER: 34
+DESCRIPTION:
+Given an array of non-negative integers `nums`, you are initially positioned at the first index.  
+Each element represents the maximum jump length from that position.  
+Return the minimum number of jumps to reach the last index.
+
+```python
+def solution(nums):
+    jumps = current_end = farthest = 0
+    for i in range(len(nums) - 1):
+        farthest = max(farthest, i + nums[i])
+        if i == current_end:
+            jumps += 1
+            current_end = farthest
+    return jumps
+```

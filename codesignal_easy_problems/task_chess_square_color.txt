@@ -1,0 +1,31 @@
+TASK NAME: chessBoardSquareColor
+TASK ID: chess_square_color
+DESCRIPTION:
+Given a chessboard coordinate (e.g., "a1", "h8"), determine if the square is black or white. Assume that the square 'a1' is black.
+
+Input:
+`coordinate`: A string representing the chessboard square, consisting of a lowercase letter ('a' through 'h') followed by a digit ('1' through '8').
+
+Output:
+A boolean value: `true` if the square is black, `false` if it's white.
+
+Constraints:
+`coordinate` will always be a valid chessboard coordinate string.
+
+Examples:
+1. For `coordinate = "a1"`
+   The output should be `true`.
+   Explanation: By definition, 'a1' is a black square.
+
+2. For `coordinate = "c7"`
+   The output should be `false`.
+   Explanation: 'c' is the 3rd column, '7' is the 7th row. If 'a1' (1,1) is black, then squares where the sum of (column_index + row_index) is even are black, and odd are white. For 'c7', (3+7)=10, which is even, so it's black. Wait, this is wrong. Let's re-evaluate. Standard chess boards have a1 as black. If a1 (1,1) is black, then a2 (1,2) is white, a3 (1,3) is black. This means if (col_idx + row_idx) is even, it's black. If (col_idx + row_idx) is odd, it's white. For 'c7', 'c' is 3, '7' is 7. 3+7=10 (even). So 'c7' is black. Let's adjust the example to make it clear.
+
+Revised Examples:
+1. For `coordinate = "a1"`
+   The output should be `true`.
+   Explanation: By definition, 'a1' is a black square.
+
+2. For `coordinate = "h3"`
+   The output should be `false`.
+   Explanation: The column 'h' corresponds to index 8, and the row is 3. The sum of indices (8 + 3) is 11. Since 'a1' (1+1=2, even) is black, squares with an even sum of indices are black, and squares with an odd sum are white. Since 11 is odd, 'h3' is a white square.

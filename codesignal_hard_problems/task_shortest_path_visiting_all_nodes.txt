@@ -1,0 +1,27 @@
+TASK NAME: Shortest Path Visiting All Nodes
+TASK NUMBER: 72
+DESCRIPTION:
+You have an undirected, connected graph of `n` nodes labeled from `0` to `n-1`.  
+You are given an array `graph` where `graph[i]` is a list of all the nodes connected with node `i` by an edge.  
+Return the length of the shortest path that visits every node. You may start and stop at any node, and you may revisit nodes and reuse edges.
+
+```python
+from collections import deque
+
+def solution(graph):
+    n = len(graph)
+    target = (1 << n) - 1
+    queue = deque([(i, 1 << i, 0) for i in range(n)])  # node, mask, dist
+    visited = set((i, 1 << i) for i in range(n))
+
+    while queue:
+        node, mask, dist = queue.popleft()
+        if mask == target:
+            return dist
+        for nei in graph[node]:
+            new_mask = mask | (1 << nei)
+            if (nei, new_mask) not in visited:
+                visited.add((nei, new_mask))
+                queue.append((nei, new_mask, dist + 1))
+    return -1
+```

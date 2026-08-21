@@ -1,0 +1,15 @@
+TASK NAME: First Duplicate
+DESCRIPTION:
+Given an array of integers between 1 and `n` (the size of the array),  
+find the first duplicate number for which the second occurrence has the minimal index.  
+If there are no such duplicates, return `-1`.
+
+```python
+def solution(a):
+    seen = set()
+    for num in a:
+        if num in seen:
+            return num
+        seen.add(num)
+    return -1
+```

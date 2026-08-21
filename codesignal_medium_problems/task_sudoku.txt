@@ -1,0 +1,30 @@
+TASK NAME: Sudoku
+DESCRIPTION:
+Check whether a 9×9 Sudoku board is valid (rows, columns and 3×3 boxes contain digits 1-9 with no repeats).  
+Empty cells are represented by `0` or `'.'`.
+
+```python
+def solution(grid):
+    def is_valid_group(group):
+        nums = [x for x in group if x != 0 and x != '.']
+        return len(nums) == len(set(nums))
+
+    # Check rows
+    for row in grid:
+        if not is_valid_group(row):
+            return False
+
+    # Check columns
+    for col in zip(*grid):
+        if not is_valid_group(col):
+            return False
+
+    # Check 3x3 boxes
+    for i in range(0, 9, 3):
+        for j in range(0, 9, 3):
+            box = [grid[x][y] for x in range(i, i+3) for y in range(j, j+3)]
+            if not is_valid_group(box):
+                return False
+
+    return True
+```

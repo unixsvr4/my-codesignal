@@ -1,0 +1,24 @@
+TASK NAME: Largest Values in Tree Rows
+DESCRIPTION:
+Return the largest value in each row of a binary tree.
+
+```python
+from collections import deque
+
+def solution(root):
+    if not root:
+        return []
+    result = []
+    queue = deque([root])
+    while queue:
+        level_max = float('-inf')
+        for _ in range(len(queue)):
+            node = queue.popleft()
+            level_max = max(level_max, node.value)
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
+        result.append(level_max)
+    return result
+```

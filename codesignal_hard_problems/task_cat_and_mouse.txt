@@ -1,0 +1,45 @@
+TASK NAME: Cat and Mouse
+TASK NUMBER: 88
+DESCRIPTION:
+A game is played by a cat and a mouse on a graph.  
+The mouse starts at node 1 and the cat starts at node 2. The mouse wants to reach node 0 (the hole).  
+Return 1 if the mouse wins, 2 if the cat wins, or 0 if it is a draw (assuming both play optimally).
+
+```python
+from functools import cache
+
+def solution(graph):
+    n = len(graph)
+
+    @cache
+    def dp(mouse, cat, turn):
+        if turn == 2 * n:
+            return 0  # draw
+        if mouse == 0:
+            return 1  # mouse wins
+        if mouse == cat:
+            return 2  # cat wins
+
+        if turn % 2 == 0:  # mouse move
+            best = 2
+            for nei in graph[mouse]:
+                result = dp(nei, cat, turn + 1)
+                if result == 1:
+                    return 1
+                if result == 0:
+                    best = 0
+            return best
+        else:  # cat move
+            best = 1
+            for nei in graph[cat]:
+                if nei == 0:
+                    continue
+                result = dp(mouse, nei, turn + 1)
+                if result == 2:
+                    return 2
+                if result == 0:
+                    best = 0
+            return best
+
+    return dp(1, 2, 0)
+```

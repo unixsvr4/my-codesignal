@@ -1,0 +1,15 @@
+TASK NAME: First Not Repeating Character
+DESCRIPTION:
+Given a string, find the first character that does not repeat anywhere in the string.  
+If all characters repeat, return `'_'`.
+
+```python
+from collections import Counter
+
+def solution(s):
+    count = Counter(s)
+    for c in s:
+        if count[c] == 1:
+            return c
+    return '_'
+```

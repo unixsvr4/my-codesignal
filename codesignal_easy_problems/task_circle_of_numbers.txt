@@ -1,0 +1,4 @@
+TASK NAME: circleOfNumbers
+TASK ID: circle_of_numbers
+DESCRIPTION:
+Consider a circle of numbers from 0 to n - 1 in a clockwise manner. For example, if n = 10, the numbers are 0, 1, ..., 9 arranged in a circle. Given n and firstNumber, find the number that is diametrically opposite to firstNumber on the circle.Input: n (integer, 4 <= n <= 20, n is even), firstNumber (integer, 0 <= firstNumber <= n - 1)Output: integer (the diametrically opposite number)Example 1: n = 10, firstNumber = 2 -> 7 (2 is opposite 7 on a circle of 0-9)Example 2: n = 6, firstNumber = 3 -> 0 (3 is opposite 0 on a circle of 0-5)

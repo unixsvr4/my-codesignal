@@ -1,0 +1,23 @@
+TASK NAME: Digits Product
+DESCRIPTION:
+Given an integer `product`, find the smallest positive integer such that the product of its digits equals `product`.  
+Return `-1` if no such number exists.
+
+```python
+def solution(product):
+    if product == 0:
+        return 10
+    if product < 10:
+        return product
+
+    digits = []
+    for d in range(9, 1, -1):
+        while product % d == 0:
+            digits.append(d)
+            product //= d
+
+    if product != 1:
+        return -1
+
+    return int(''.join(map(str, reversed(digits))))
+```

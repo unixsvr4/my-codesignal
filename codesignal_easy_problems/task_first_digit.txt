@@ -1,0 +1,4 @@
+TASK NAME: firstDigit
+TASK ID: first_digit
+DESCRIPTION:
+Find the first digit that occurs in a given string.Example:For 'inputString = "var_1__Int"', the output should be 'firstDigit(inputString) = '1''.The first character that is a digit is '1'.For 'inputString = "q2werty"', the output should be 'firstDigit(inputString) = '2''.The first character that is a digit is '2'.Input/Output:* [input] string inputStringA string containing at least one digit.'3 <= inputString.length <= 1000'* [output] charThe first digit found in the 'inputString'.

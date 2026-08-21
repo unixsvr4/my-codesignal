@@ -1,0 +1,18 @@
+TASK NAME: removeSpaces
+TASK ID: remove_spaces
+DESCRIPTION:
+Given a string, return a new string with all occurrences of the space character removed.
+
+Example:
+For inputString = "hello world", the output should be "helloworld".
+For inputString = "a b c", the output should be "abc".
+For inputString = "  test  ", the output should be "test".
+For inputString = "nospaces", the output should be "nospaces".
+
+Input/Output:
+[input] string inputString
+A string consisting of English letters and spaces.
+Constraints: 0 <= inputString.length <= 10^5.
+
+[output] string
+The string with all spaces removed.

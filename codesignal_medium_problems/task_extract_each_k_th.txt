@@ -1,0 +1,8 @@
+TASK NAME: Extract Each K-th
+DESCRIPTION:
+Given an array and an integer `k`, remove every `k`-th element (1-based indexing) and return the resulting array.
+
+```python
+def solution(inputArray, k):
+    return [x for i, x in enumerate(inputArray, 1) if i % k != 0]
+```

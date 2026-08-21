@@ -1,0 +1,13 @@
+TASK NAME: Replace Middle
+DESCRIPTION:
+If the array has odd length, leave it unchanged.  
+If it has even length, replace the two middle elements by their sum (so the array becomes one element shorter).
+
+```python
+def solution(arr):
+    n = len(arr)
+    if n % 2 == 1:
+        return arr
+    mid = n // 2
+    return arr[:mid-1] + [arr[mid-1] + arr[mid]] + arr[mid+1:]
+```

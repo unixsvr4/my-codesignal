@@ -1,0 +1,23 @@
+TASK NAME: Sliding Window Median
+TASK NUMBER: 38
+DESCRIPTION:
+The median is the middle value in an ordered integer list.  
+Given an array `nums` and a window size `k`, return an array of the medians of each sliding window.
+
+```python
+from sortedcontainers import SortedList
+
+def solution(nums, k):
+    window = SortedList()
+    result = []
+    for i, num in enumerate(nums):
+        window.add(num)
+        if i >= k:
+            window.remove(nums[i - k])
+        if i >= k - 1:
+            if k % 2 == 1:
+                result.append(float(window[k // 2]))
+            else:
+                result.append((window[k // 2 - 1] + window[k // 2]) / 2)
+    return result
+```

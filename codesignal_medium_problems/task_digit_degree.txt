@@ -1,0 +1,13 @@
+TASK NAME: Digit Degree
+DESCRIPTION:
+Define the digit degree of a positive integer as the number of times you must replace the number by the sum of its digits until you get a single-digit number.  
+Given an integer, return its digit degree.
+
+```python
+def solution(n):
+    degree = 0
+    while n >= 10:
+        n = sum(int(d) for d in str(n))
+        degree += 1
+    return degree
+```

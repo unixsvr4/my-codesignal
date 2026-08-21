@@ -1,0 +1,31 @@
+TASK NAME: The Skyline Problem
+TASK NUMBER: 40
+DESCRIPTION:
+A city’s skyline is the outer contour of the silhouette formed by all the buildings.  
+Given the locations and heights of all buildings, return the skyline formed by these buildings.
+
+```python
+import heapq
+from collections import defaultdict
+
+def solution(buildings):
+    events = []
+    for left, right, height in buildings:
+        events.append((left, -height, right))
+        events.append((right, 0, 0))
+    events.sort()
+
+    result = []
+    heap = [(0, float('inf'))]  # (neg_height, end)
+    active = defaultdict(int)
+
+    for x, neg_h, end in events:
+        while heap and heap[0][1] <= x:
+            heapq.heappop(heap)
+        if neg_h < 0:
+            heapq.heappush(heap, (neg_h, end))
+        curr_height = -heap[0][0]
+        if not result or result[-1][1] != curr_height:
+            result.append([x, curr_height])
+    return result
+```

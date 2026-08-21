@@ -1,0 +1,23 @@
+TASK NAME: Graph Distances (BFS)
+DESCRIPTION:
+Given an undirected unweighted graph and a start vertex,  
+return an array where the value at index `i` is the shortest distance from the start to vertex `i`.  
+If a vertex is unreachable, put `-1`.
+
+```python
+from collections import deque, defaultdict
+
+def solution(graph, start):
+    n = len(graph)
+    dist = [-1] * n
+    dist[start] = 0
+    queue = deque([start])
+
+    while queue:
+        node = queue.popleft()
+        for nei in graph[node]:
+            if dist[nei] == -1:
+                dist[nei] = dist[node] + 1
+                queue.append(nei)
+    return dist
+```

@@ -1,0 +1,20 @@
+TASK NAME: Kth Smallest in BST
+DESCRIPTION:
+Given a Binary Search Tree and an integer `k`,  
+return the k-th smallest value in the tree (1-based).
+
+```python
+def solution(root, k):
+    stack = []
+    current = root
+
+    while True:
+        while current:
+            stack.append(current)
+            current = current.left
+        current = stack.pop()
+        k -= 1
+        if k == 0:
+            return current.value
+        current = current.right
+```

@@ -1,0 +1,10 @@
+TASK NAME: Sum Up Numbers
+DESCRIPTION:
+Sum all numbers that appear inside the given string.
+
+```python
+import re
+
+def solution(inputString):
+    return sum(int(x) for x in re.findall(r'\d+', inputString))
+```

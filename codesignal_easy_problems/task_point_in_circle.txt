@@ -1,0 +1,27 @@
+TASK NAME: isPointInCircle
+TASK ID: point_in_circle
+DESCRIPTION:
+Given the coordinates of a point, the center of a circle, and its radius, determine if the point lies inside or on the boundary of the circle.
+
+Input:
+`pointX`: An integer representing the x-coordinate of the point.
+`pointY`: An integer representing the y-coordinate of the point.
+`centerX`: An integer representing the x-coordinate of the circle's center.
+`centerY`: An integer representing the y-coordinate of the circle's center.
+`radius`: An integer representing the radius of the circle.
+
+Output:
+A boolean value: `true` if the point is inside or on the boundary of the circle, `false` otherwise.
+
+Constraints:
+-1000 <= `pointX`, `pointY`, `centerX`, `centerY` <= 1000
+0 <= `radius` <= 1000
+
+Examples:
+1. For `pointX = 1`, `pointY = 1`, `centerX = 0`, `centerY = 0`, `radius = 2`
+   The output should be `true`.
+   Explanation: The distance from the center (0,0) to the point (1,1) is `sqrt((1-0)^2 + (1-0)^2) = sqrt(1^2 + 1^2) = sqrt(2)`. Since `sqrt(2)` (approx 1.414) is less than or equal to the radius (2), the point is inside the circle.
+
+2. For `pointX = 3`, `pointY = 4`, `centerX = 0`, `centerY = 0`, `radius = 3`
+   The output should be `false`.
+   Explanation: The distance from the center (0,0) to the point (3,4) is `sqrt((3-0)^2 + (4-0)^2) = sqrt(3^2 + 4^2) = sqrt(9 + 16) = sqrt(25) = 5`. Since 5 is greater than the radius (3), the point is outside the circle.

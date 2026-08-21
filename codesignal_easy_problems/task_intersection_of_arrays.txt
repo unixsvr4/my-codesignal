@@ -1,0 +1,4 @@
+TASK NAME: intersectionOfArrays
+TASK ID: intersection_of_arrays
+DESCRIPTION:
+Given two arrays of integers arr1 and arr2, return a new array containing all elements that are common to both arrays. Each element in the result should appear as many times as it shows in both arrays. The order of elements in the output array does not matter.Input: Two arrays of integers, arr1 and arr2.Output: An array of integers representing the intersection of arr1 and arr2.Constraints: 1 <= arr1.length, arr2.length <= 1000, 0 <= arr1[i], arr2[i] <= 1000.Example 1:Input: arr1 = [1, 2, 2, 1], arr2 = [2, 2]Output: [2, 2] (order may vary)Explanation: The number 2 appears twice in both arrays.Example 2:Input: arr1 = [4, 9, 5], arr2 = [9, 4, 9, 8, 4]Output: [4, 9] (order may vary)Explanation: The number 4 appears once in arr1 and twice in arr2, so it appears once in the intersection. The number 9 appears once in arr1 and twice in arr2, so it appears once in the intersection.

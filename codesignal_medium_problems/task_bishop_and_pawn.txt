@@ -1,0 +1,9 @@
+TASK NAME: Bishop and Pawn
+DESCRIPTION:
+Given the positions of a bishop and a pawn on a chessboard (in algebraic notation, e.g. `"a1"`, `"c3"`),  
+check whether the bishop can capture the pawn in one move (the board is otherwise empty).
+
+```python
+def solution(bishop, pawn):
+    return abs(ord(bishop[0]) - ord(pawn[0])) == abs(int(bishop[1]) - int(pawn[1]))
+```

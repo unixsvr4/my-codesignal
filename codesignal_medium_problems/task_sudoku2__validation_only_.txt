@@ -1,0 +1,24 @@
+TASK NAME: Sudoku2 (Validation only)
+DESCRIPTION:
+Check whether a partially filled 9×9 Sudoku board is valid (no conflicts in rows, columns or 3×3 boxes).  
+Empty cells are marked with `'.'`.
+
+```python
+def solution(grid):
+    rows = [set() for _ in range(9)]
+    cols = [set() for _ in range(9)]
+    boxes = [set() for _ in range(9)]
+
+    for i in range(9):
+        for j in range(9):
+            val = grid[i][j]
+            if val == '.':
+                continue
+            box_idx = (i // 3) * 3 + j // 3
+            if val in rows[i] or val in cols[j] or val in boxes[box_idx]:
+                return False
+            rows[i].add(val)
+            cols[j].add(val)
+            boxes[box_idx].add(val)
+    return True
+```

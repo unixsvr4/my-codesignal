@@ -1,0 +1,4 @@
+TASK NAME: countUniqueElements
+TASK ID: count_unique_elements
+DESCRIPTION:
+Given an array of integers nums, return the count of unique elements in the array.Input: An array of integers nums.Output: An integer, the number of distinct elements in nums.Constraints: 0 <= nums.length <= 10^5, -10^9 <= nums[i] <= 10^9.Example 1:Input: nums = [1, 2, 3, 1, 4]Output: 4Explanation: The unique elements are 1, 2, 3, 4.Example 2:Input: nums = [7, 7, 7, 7]Output: 1Explanation: The only unique element is 7.Example 3:Input: nums = []Output: 0Explanation: An empty array has no unique elements.

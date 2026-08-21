@@ -1,0 +1,21 @@
+TASK NAME: Russian Doll Envelopes
+TASK NUMBER: 32
+DESCRIPTION:
+You have a number of envelopes with widths and heights given as a pair of integers `(w, h)`.  
+One envelope can fit into another if and only if both width and height of one are greater.  
+Return the maximum number of envelopes you can Russian doll (put one inside the other).
+
+```python
+import bisect
+
+def solution(envelopes):
+    envelopes.sort(key=lambda x: (x[0], -x[1]))
+    tails = []
+    for _, h in envelopes:
+        idx = bisect.bisect_left(tails, h)
+        if idx == len(tails):
+            tails.append(h)
+        else:
+            tails[idx] = h
+    return len(tails)
+```

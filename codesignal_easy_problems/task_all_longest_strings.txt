@@ -1,0 +1,18 @@
+TASK NAME: allLongestStrings
+TASK ID: all_longest_strings
+DESCRIPTION:
+Given an array of strings, return another array containing all of its longest strings.
+
+Example:
+For inputArray = ["aba", "aa", "ad", "vcd", "aba"], the output should be ["aba", "vcd", "aba"].
+Explanation: The longest strings have a length of 3. "aba", "vcd", and "aba" all have length 3.
+For inputArray = ["a", "abc", "cbd", "zzzzzz", "a", "abcdef", "asasa", "aaaaaaa"], the output should be ["aaaaaaa"].
+Explanation: The longest string has a length of 7. Only "aaaaaaa" has length 7.
+
+Input/Output:
+[input] array.string inputArray
+A non-empty array of strings.
+Constraints: 1 <= inputArray.length <= 10, 1 <= inputArray[i].length <= 10.
+
+[output] array.string
+Array of the longest strings.

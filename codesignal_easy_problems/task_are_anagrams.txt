@@ -1,0 +1,4 @@
+TASK NAME: areAnagrams
+TASK ID: are_anagrams
+DESCRIPTION:
+Given two strings s1 and s2, determine if they are anagrams of each other. Two strings are anagrams if they contain the same characters with the same frequencies, regardless of order.Input: Two strings, s1 and s2, consisting of lowercase English letters.Output: true if s1 and s2 are anagrams, false otherwise.Constraints: 1 <= s1.length, s2.length <= 1000, s1 and s2 consist of only lowercase English letters.Example 1:Input: s1 = "listen", s2 = "silent"Output: trueExplanation: Both strings contain 'l', 'i', 's', 't', 'e', 'n' exactly once.Example 2:Input: s1 = "hello", s2 = "world"Output: falseExplanation: The strings have different characters.Example 3:Input: s1 = "aabb", s2 = "bbaa"Output: trueExplanation: Both strings contain two 'a's and two 'b's.

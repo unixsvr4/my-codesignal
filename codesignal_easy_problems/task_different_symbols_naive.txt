@@ -1,0 +1,4 @@
+TASK NAME: differentSymbolsNaive
+TASK ID: different_symbols_naive
+DESCRIPTION:
+Given a string, find the number of different characters in it.Input: A string s consisting of lowercase English letters.Output: An integer, the number of distinct characters in s.Constraints: 1 <= s.length <= 1000. s contains only lowercase English letters.Example 1:Input: s = "cabca"Output: 3Explanation: The distinct characters are 'c', 'a', and 'b'.Example 2:Input: s = "zzzz"Output: 1Explanation: The only distinct character is 'z'.

@@ -1,0 +1,23 @@
+TASK NAME: Digit Sum Max
+DESCRIPTION:
+Find two numbers in the array whose digit sums are equal and that produce the maximum possible sum.  
+Return that maximum sum, or `-1` if no such pair exists.
+
+```python
+from collections import defaultdict
+
+def solution(a):
+    digit_sum = lambda x: sum(int(d) for d in str(x))
+    groups = defaultdict(list)
+
+    for num in a:
+        groups[digit_sum(num)].append(num)
+
+    max_sum = -1
+    for nums in groups.values():
+        if len(nums) >= 2:
+            nums.sort(reverse=True)
+            max_sum = max(max_sum, nums[0] + nums[1])
+
+    return max_sum
+```

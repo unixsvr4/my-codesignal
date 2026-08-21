@@ -1,0 +1,14 @@
+TASK NAME: Contains Close Numbers
+DESCRIPTION:
+Given an array of integers and an integer `k`,  
+check whether there are two distinct indices `i` and `j` such that `a[i] == a[j]` and `|i - j| ≤ k`.
+
+```python
+def solution(nums, k):
+    last_index = {}
+    for i, num in enumerate(nums):
+        if num in last_index and i - last_index[num] <= k:
+            return True
+        last_index[num] = i
+    return False
+```

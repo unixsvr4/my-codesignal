@@ -1,0 +1,24 @@
+TASK NAME: Cracking the Safe
+TASK NUMBER: 80
+DESCRIPTION:
+There is a box protected by a password of `n` digits where each digit can be in the range `[0, k)`.  
+While entering a password, the last `n` digits entered will automatically be matched against the correct password.  
+Return any string of minimum length that is guaranteed to open the box after the entire string is typed.
+
+```python
+def solution(n, k):
+    total = k ** n
+    seen = set()
+    result = []
+
+    def dfs(node):
+        for x in range(k):
+            nei = node + str(x)
+            if nei not in seen:
+                seen.add(nei)
+                dfs(nei[1:])
+                result.append(str(x))
+
+    dfs("0" * (n - 1))
+    return "0" * (n - 1) + "".join(result)
+```

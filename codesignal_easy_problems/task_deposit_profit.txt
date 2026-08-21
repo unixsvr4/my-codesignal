@@ -1,0 +1,4 @@
+TASK NAME: depositProfit
+TASK ID: deposit_profit
+DESCRIPTION:
+You have deposited a specific amount of money into your bank account. Your bank applies a fixed annual interest rate. You want to find out how many years it will take for your deposit to reach a specific threshold.Input: deposit (integer, initial amount), rate (integer, annual interest rate in percent), threshold (integer, target amount).Output: integer, the number of years.Constraints: 1 <= deposit <= threshold <= 100000, 1 <= rate <= 100.Example 1: deposit = 100, rate = 20, threshold = 170 -> Output: 3Year 0: 100Year 1: 100 + 100 * 0.20 = 120Year 2: 120 + 120 * 0.20 = 144Year 3: 144 + 144 * 0.20 = 172.8. Reaches threshold.Example 2: deposit = 100, rate = 1, threshold = 101 -> Output: 1Year 0: 100Year 1: 100 + 100 * 0.01 = 101. Reaches threshold.

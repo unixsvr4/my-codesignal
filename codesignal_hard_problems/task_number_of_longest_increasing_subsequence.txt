@@ -1,0 +1,24 @@
+TASK NAME: Number of Longest Increasing Subsequence
+TASK NUMBER: 68
+DESCRIPTION:
+Given an integer array `nums`, return the number of longest increasing subsequences.  
+Notice that the sequence has to be strictly increasing.
+
+```python
+def solution(nums):
+    n = len(nums)
+    lengths = [1] * n
+    counts = [1] * n
+
+    for i in range(n):
+        for j in range(i):
+            if nums[j] < nums[i]:
+                if lengths[j] + 1 > lengths[i]:
+                    lengths[i] = lengths[j] + 1
+                    counts[i] = counts[j]
+                elif lengths[j] + 1 == lengths[i]:
+                    counts[i] += counts[j]
+
+    max_len = max(lengths)
+    return sum(c for l, c in zip(lengths, counts) if l == max_len)
+```

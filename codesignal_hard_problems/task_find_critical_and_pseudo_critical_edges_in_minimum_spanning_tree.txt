@@ -1,0 +1,61 @@
+TASK NAME: Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree
+TASK NUMBER: 84
+DESCRIPTION:
+Given a weighted undirected connected graph with `n` vertices numbered from `0` to `n-1`, and an array `edges`,  
+find all the critical and pseudo-critical edges in the minimum spanning tree (MST) of the graph.
+
+```python
+class UnionFind:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.rank = [0] * n
+
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
+
+    def union(self, x, y):
+        px, py = self.find(x), self.find(y)
+        if px == py:
+            return False
+        if self.rank[px] < self.rank[py]:
+            self.parent[px] = py
+        elif self.rank[px] > self.rank[py]:
+            self.parent[py] = px
+        else:
+            self.parent[py] = px
+            self.rank[px] += 1
+        return True
+
+def solution(n, edges):
+    edges = sorted([(w, u, v, i) for i, (u, v, w) in enumerate(edges)])
+    
+    def mst(exclude=-1, force=-1):
+        uf = UnionFind(n)
+        cost = 0
+        count = 0
+        if force != -1:
+            w, u, v, _ = edges[force]
+            if uf.union(u, v):
+                cost += w
+                count += 1
+        for i, (w, u, v, idx) in enumerate(edges):
+            if i == exclude or i == force:
+                continue
+            if uf.union(u, v):
+                cost += w
+                count += 1
+        return cost if count == n - 1 else float('inf')
+
+    base_cost = mst()
+    critical = []
+    pseudo = []
+
+    for i in range(len(edges)):
+        if mst(exclude=i) > base_cost:
+            critical.append(edges[i][3])
+        elif mst(force=i) == base_cost:
+            pseudo.append(edges[i][3])
+    return [critical, pseudo]
+```

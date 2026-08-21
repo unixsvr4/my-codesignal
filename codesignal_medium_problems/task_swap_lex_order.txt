@@ -1,0 +1,35 @@
+TASK NAME: Swap Lex Order
+DESCRIPTION:
+You are given a string and a list of pairs of indices that are allowed to be swapped any number of times.  
+Return the lexicographically largest string you can obtain.
+
+```python
+from collections import defaultdict
+
+def solution(str_, pairs):
+    n = len(str_)
+    parent = list(range(n))
+
+    def find(x):
+        if parent[x] != x:
+            parent[x] = find(parent[x])
+        return parent[x]
+
+    def union(x, y):
+        parent[find(x)] = find(y)
+
+    for a, b in pairs:
+        union(a - 1, b - 1)          # 1-based to 0-based
+
+    groups = defaultdict(list)
+    for i in range(n):
+        groups[find(i)].append(i)
+
+    res = list(str_)
+    for indices in groups.values():
+        chars = sorted([res[i] for i in indices], reverse=True)
+        for idx, char in zip(sorted(indices), chars):
+            res[idx] = char
+
+    return ''.join(res)
+```

@@ -1,0 +1,14 @@
+add_two_digits
+candies_distribution
+century_from_year
+check_palindrome
+circle_of_numbers
+common_character_count
+digit_degree
+find_extra_number
+is_lucky
+largest_number
+max_multiple
+reach_next_level
+reverse_string
+reverse_words

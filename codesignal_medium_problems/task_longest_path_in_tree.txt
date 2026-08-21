@@ -1,0 +1,21 @@
+TASK NAME: Longest Path in Tree
+DESCRIPTION:
+Given a binary tree, return the length of the longest path between any two nodes (the diameter of the tree).  
+The length is measured by the number of edges.
+
+```python
+def solution(root):
+    diameter = 0
+
+    def height(node):
+        nonlocal diameter
+        if not node:
+            return 0
+        left = height(node.left)
+        right = height(node.right)
+        diameter = max(diameter, left + right)
+        return 1 + max(left, right)
+
+    height(root)
+    return diameter
+```

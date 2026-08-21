@@ -1,0 +1,14 @@
+TASK NAME: Has Path With Given Sum
+DESCRIPTION:
+Given a binary tree and a target sum,  
+check whether there exists a root-to-leaf path whose values sum to the target.
+
+```python
+def solution(root, s):
+    if not root:
+        return False
+    if not root.left and not root.right:
+        return root.value == s
+    return (solution(root.left, s - root.value) or
+            solution(root.right, s - root.value))
+```

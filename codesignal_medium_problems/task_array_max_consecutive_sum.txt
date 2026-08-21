@@ -1,0 +1,12 @@
+TASK NAME: Array Max Consecutive Sum
+DESCRIPTION:
+Given an array of integers and an integer `k`, find the maximum sum of any `k` consecutive elements.
+
+```python
+def solution(inputArray, k):
+    current_sum = best = sum(inputArray[:k])
+    for i in range(k, len(inputArray)):
+        current_sum += inputArray[i] - inputArray[i - k]
+        best = max(best, current_sum)
+    return best
+```

@@ -1,0 +1,30 @@
+TASK NAME: Minimum Cost to Make at Least One Valid Path in a Grid
+TASK NUMBER: 73
+DESCRIPTION:
+Given an `m x n` grid. Each cell has a sign pointing to the next cell you should visit if you are currently in this cell.  
+The cost of a path is the number of times you change direction.  
+Return the minimum cost to make a valid path from `(0, 0)` to `(m-1, n-1)`.
+
+```python
+from collections import deque
+
+def solution(grid):
+    m, n = len(grid), len(grid[0])
+    directions = [(0,1),(0,-1),(1,0),(-1,0)]  # 1,2,3,4
+    dist = [[float('inf')] * n for _ in range(m)]
+    dist[0][0] = 0
+    dq = deque([(0, 0)])
+
+    while dq:
+        r, c = dq.popleft()
+        for i, (dr, dc) in enumerate(directions, 1):
+            nr, nc = r + dr, c + dc
+            cost = 0 if grid[r][c] == i else 1
+            if 0 <= nr < m and 0 <= nc < n and dist[r][c] + cost < dist[nr][nc]:
+                dist[nr][nc] = dist[r][c] + cost
+                if cost == 0:
+                    dq.appendleft((nr, nc))
+                else:
+                    dq.append((nr, nc))
+    return dist[m-1][n-1]
+```

@@ -1,0 +1,24 @@
+TASK NAME: isPangram
+TASK ID: is_pangram
+DESCRIPTION:
+A pangram is a sentence or phrase that contains every letter of the alphabet at least once. For example, the quick brown fox jumps over the lazy dog is a pangram. Given a string, check if it is a pangram, ignoring case and non-alphabetic characters.
+
+Input/Output:
+[input] string sentence
+A string that may contain letters, numbers, spaces, and punctuation.
+Constraints: 1 <= sentence.length <= 10^3.
+
+[output] boolean
+True if the sentence is a pangram, false otherwise.
+
+Example 1:
+For sentence = "The quick brown fox jumps over the lazy dog.", the output should be true.
+Explanation: All 26 letters of the English alphabet (a-z) are present.
+
+Example 2:
+For sentence = "Hello World!", the output should be false.
+Explanation: Many letters like 'a', 'b', 'c', etc., are missing.
+
+Example 3:
+For sentence = "abcdefghijklmnopqrstuvwxyz", the output should be true.
+Explanation: All letters are present in order.

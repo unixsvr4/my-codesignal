@@ -1,0 +1,18 @@
+TASK NAME: Comfortable Numbers
+DESCRIPTION:
+Two numbers `a` and `b` are comfortable with each other if their difference is at most the sum of digits of each of them.  
+Count the number of pairs `(a, b)` such that `l ≤ a < b ≤ r` and they are comfortable with each other.
+
+```python
+def solution(l, r):
+    def digit_sum(x):
+        return sum(int(d) for d in str(x))
+
+    count = 0
+    for a in range(l, r + 1):
+        sa = digit_sum(a)
+        for b in range(a + 1, r + 1):
+            if abs(a - b) <= sa and abs(a - b) <= digit_sum(b):
+                count += 1
+    return count
+```

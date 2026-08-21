@@ -1,0 +1,4 @@
+TASK NAME: evenDigitsOnly
+TASK ID: even_digits_only
+DESCRIPTION:
+Given an integer 'n', check if all of its digits are even.Example:For 'n = 248622', the output should be 'evenDigitsOnly(n) = true'.All digits (2, 4, 8, 6, 2, 2) are even.For 'n = 64238', the output should be 'evenDigitsOnly(n) = false'.The digit '3' is odd.Input/Output:* [input] integer n'1 <= n <= 10^9'* [output] boolean'true' if all digits of 'n' are even, 'false' otherwise.

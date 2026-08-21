@@ -1,0 +1,16 @@
+# Audit Pipeline Troubleshooting Log
+Date: 2026-08-16
+
+## Status
+The batch audit process is currently running in the background (PID: 52327).
+
+## Issue
+The pipeline was originally stuck due to a missing 'CODESIGNAL_API_KEY' and subsequently encountered 429 RESOURCE_EXHAUSTED errors due to API rate limits.
+
+## Resolution
+1. Created 'batch_audit.py' to process existing files in 'codesignal_problems/' without requiring the 'CODESIGNAL_API_KEY'.
+2. Integrated 'tenacity' for exponential backoff retry logic to handle API rate limits gracefully.
+3. The script is now running successfully in the background and populating 'codesignal_audit/'.
+
+If this process stops and tasks remain, restart it using:
+`venv/bin/python3 batch_audit.py`

@@ -1,0 +1,22 @@
+TASK NAME: Combination Sum
+TASK NUMBER: 8
+DESCRIPTION:
+Given distinct integers `candidates` and a target, return all unique combinations where the chosen numbers sum to target. You may use each number unlimited times.
+
+```python
+def solution(candidates, target):
+    result = []
+    def backtrack(start, remaining, path):
+        if remaining == 0:
+            result.append(path[:])
+            return
+        for i in range(start, len(candidates)):
+            if candidates[i] > remaining:
+                break
+            path.append(candidates[i])
+            backtrack(i, remaining - candidates[i], path)
+            path.pop()
+    candidates.sort()
+    backtrack(0, target, [])
+    return result
+```

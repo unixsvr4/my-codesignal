@@ -1,0 +1,24 @@
+TASK NAME: Reconstruct Itinerary
+TASK NUMBER: 79
+DESCRIPTION:
+You are given a list of airline `tickets` where `tickets[i] = [fromi, toi]` represent the departure and the arrival airports of one flight.  
+Reconstruct the itinerary in order and return it. All of the tickets belong to a man who departs from `"JFK"`.  
+If there are multiple valid itineraries, return the itinerary that has the smallest lexical order when read as a single string.
+
+```python
+from collections import defaultdict
+
+def solution(tickets):
+    graph = defaultdict(list)
+    for src, dst in sorted(tickets, reverse=True):
+        graph[src].append(dst)
+
+    route = []
+    def dfs(airport):
+        while graph[airport]:
+            dfs(graph[airport].pop())
+        route.append(airport)
+
+    dfs("JFK")
+    return route[::-1]
+```

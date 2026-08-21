@@ -1,0 +1,14 @@
+TASK NAME: Array Complex Elements Product
+DESCRIPTION:
+Given an array of complex numbers represented as pairs `[real, imaginary]`,  
+return the product of all of them as another pair `[real, imaginary]`.
+
+```python
+def solution(real, imag):
+    res_real, res_imag = 1, 0
+    for r, i in zip(real, imag):
+        new_real = res_real * r - res_imag * i
+        new_imag = res_real * i + res_imag * r
+        res_real, res_imag = new_real, new_imag
+    return [res_real, res_imag]
+```

@@ -1,0 +1,31 @@
+TASK NAME: Maximum Sum of Two Non-Overlapping Subarrays
+DESCRIPTION:
+Given an array and two lengths `l` and `m`, find the maximum sum of two non-overlapping contiguous subarrays of those lengths.
+
+```python
+def solution(nums, l, m):
+    def max_sum(arr, k):
+        curr = sum(arr[:k])
+        best = curr
+        for i in range(k, len(arr)):
+            curr += arr[i] - arr[i-k]
+            best = max(best, curr)
+        return best
+
+    n = len(nums)
+    best = float('-inf')
+
+    # l then m
+    for i in range(n - l - m + 1):
+        left = sum(nums[i:i+l])
+        right = max_sum(nums[i+l:], m)
+        best = max(best, left + right)
+
+    # m then l
+    for i in range(n - m - l + 1):
+        left = sum(nums[i:i+m])
+        right = max_sum(nums[i+m:], l)
+        best = max(best, left + right)
+
+    return best
+```

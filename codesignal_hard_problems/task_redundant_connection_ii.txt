@@ -1,0 +1,37 @@
+TASK NAME: Redundant Connection II
+TASK NUMBER: 85
+DESCRIPTION:
+In this problem, a rooted tree is a directed graph such that there is exactly one node (the root) for which all other nodes are descendants of that node, plus every node has exactly one parent, except the root.  
+An edge is redundant if adding it creates a cycle or a node with two parents.  
+Return an edge that can be removed so that the resulting graph is a rooted tree of `n` nodes.
+
+```python
+def solution(edges):
+    n = len(edges)
+    parent = list(range(n + 1))
+    cand1 = cand2 = None
+
+    def find(x):
+        if parent[x] != x:
+            parent[x] = find(parent[x])
+        return parent[x]
+
+    # detect node with two parents
+    parents = [0] * (n + 1)
+    for u, v in edges:
+        if parents[v] == 0:
+            parents[v] = u
+        else:
+            cand1 = [parents[v], v]
+            cand2 = [u, v]
+
+    # Union-Find ignoring cand2 if exists
+    for u, v in edges:
+        if [u, v] == cand2:
+            continue
+        pu, pv = find(u), find(v)
+        if pu == pv:  # cycle
+            return cand1 if cand1 else [u, v]
+        parent[pv] = pu
+    return cand2
+```

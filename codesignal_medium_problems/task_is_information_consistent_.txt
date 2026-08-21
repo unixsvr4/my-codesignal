@@ -1,0 +1,33 @@
+TASK NAME: Is Information Consistent?
+DESCRIPTION:
+You are given a list of statements of the form “person A is the parent of person B”.  
+Check whether this information is consistent (no one can be their own ancestor).
+
+```python
+from collections import defaultdict, deque
+
+def solution(parent, child):
+    graph = defaultdict(list)
+    for p, c in zip(parent, child):
+        graph[p].append(c)
+
+    def has_cycle(start):
+        visited = set()
+        stack = set()
+        def dfs(node):
+            if node in stack:
+                return True
+            if node in visited:
+                return False
+            visited.add(node)
+            stack.add(node)
+            for nei in graph[node]:
+                if dfs(nei):
+                    return True
+            stack.remove(node)
+            return False
+        return dfs(start)
+
+    people = set(parent) | set(child)
+    return not any(has_cycle(p) for p in people)
+```

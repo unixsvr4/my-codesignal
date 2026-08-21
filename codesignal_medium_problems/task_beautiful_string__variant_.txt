@@ -1,0 +1,19 @@
+TASK NAME: Beautiful String (variant)
+DESCRIPTION:
+Count how many characters you need to delete to make the string “beautiful” (no letter appears more times than the previous letter in the alphabet).
+
+```python
+from collections import Counter
+
+def solution(s):
+    counts = [0] * 26
+    for c in s:
+        counts[ord(c) - ord('a')] += 1
+
+    deletions = 0
+    for i in range(1, 26):
+        if counts[i] > counts[i-1]:
+            deletions += counts[i] - counts[i-1]
+            counts[i] = counts[i-1]
+    return deletions
+```

@@ -1,0 +1,29 @@
+TASK NAME: areOnSameDiagonal
+TASK ID: same_diagonal
+DESCRIPTION:
+Given the coordinates of two points on a 2D Cartesian plane, determine if they lie on the same diagonal line (either positive or negative slope).
+
+Input:
+`x1`: An integer representing the x-coordinate of the first point.
+`y1`: An integer representing the y-coordinate of the first point.
+`x2`: An integer representing the x-coordinate of the second point.
+`y2`: An integer representing the y-coordinate of the second point.
+
+Output:
+A boolean value: `true` if the two points lie on the same diagonal, `false` otherwise.
+
+Constraints:
+-1000 <= `x1`, `y1`, `x2`, `y2` <= 1000
+
+Examples:
+1. For `x1 = 1`, `y1 = 1`, `x2 = 3`, `y2 = 3`
+   The output should be `true`.
+   Explanation: Both points lie on the diagonal y = x.
+
+2. For `x1 = 1`, `y1 = 5`, `x2 = 3`, `y2 = 3`
+   The output should be `true`.
+   Explanation: Both points lie on the diagonal y = -x + 6. The absolute difference in x-coordinates `|1 - 3| = 2` is equal to the absolute difference in y-coordinates `|5 - 3| = 2`.
+
+3. For `x1 = 2`, `y1 = 2`, `x2 = 3`, `y2 = 5`
+   The output should be `false`.
+   Explanation: The absolute difference in x-coordinates `|2 - 3| = 1` is not equal to the absolute difference in y-coordinates `|2 - 5| = 3`. These points are not on the same diagonal.

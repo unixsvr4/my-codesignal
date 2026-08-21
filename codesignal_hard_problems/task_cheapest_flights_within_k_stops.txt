@@ -1,0 +1,35 @@
+TASK NAME: Cheapest Flights Within K Stops
+TASK NUMBER: 21
+DESCRIPTION:
+There are `n` cities connected by some number of flights.  
+You are given an array `flights` where `flights[i] = [fromi, toi, pricei]`.  
+Find the cheapest price from `src` to `dst` with at most `k` stops. If there is no such route, return `-1`.
+
+```python
+import heapq
+from collections import defaultdict
+
+def solution(n, flights, src, dst, k):
+    graph = defaultdict(list)
+    for u, v, w in flights:
+        graph[u].append((v, w))
+
+    # (cost, node, stops)
+    pq = [(0, src, 0)]
+    visited = {}
+
+    while pq:
+        cost, node, stops = heapq.heappop(pq)
+        if node == dst:
+            return cost
+        if stops > k:
+            continue
+        if node in visited and visited[node] <= stops:
+            continue
+        visited[node] = stops
+
+        for nei, price in graph[node]:
+            heapq.heappush(pq, (cost + price, nei, stops + 1))
+
+    return -1
+```

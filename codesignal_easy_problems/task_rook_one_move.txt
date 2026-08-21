@@ -1,0 +1,26 @@
+TASK NAME: canRookMove
+TASK ID: rook_one_move
+DESCRIPTION:
+Given the starting and target coordinates of a rook on a chessboard, determine if the rook can move from the start to the target in a single move.
+
+Input:
+`startX`: An integer representing the starting x-coordinate (column, 1-indexed).
+`startY`: An integer representing the starting y-coordinate (row, 1-indexed).
+`targetX`: An integer representing the target x-coordinate (column, 1-indexed).
+`targetY`: An integer representing the target y-coordinate (row, 1-indexed).
+
+Output:
+A boolean value: `true` if the rook can move from `(startX, startY)` to `(targetX, targetY)` in one move, `false` otherwise.
+
+Constraints:
+1 <= `startX`, `startY`, `targetX`, `targetY` <= 8
+`startX` and `startY` will not be equal to `targetX` and `targetY` simultaneously (rook must move).
+
+Examples:
+1. For `startX = 2`, `startY = 3`, `targetX = 2`, `targetY = 7`
+   The output should be `true`.
+   Explanation: A rook can move any number of squares horizontally or vertically. Moving from (2,3) to (2,7) is a vertical move along the same column.
+
+2. For `startX = 5`, `startY = 5`, `targetX = 6`, `targetY = 6`
+   The output should be `false`.
+   Explanation: Moving from (5,5) to (6,6) is a diagonal move. Rooks cannot move diagonally.

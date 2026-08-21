@@ -1,0 +1,35 @@
+TASK NAME: Parallel Courses III
+TASK NUMBER: 59
+DESCRIPTION:
+You are given an integer `n`, which indicates that there are `n` courses labeled from `1` to `n`.  
+You are also given an array `relations` where `relations[i] = [prevCoursei, nextCoursei]`, representing a prerequisite relationship.  
+Additionally, you are given a 0-indexed integer array `time` where `time[i]` denotes how many months it takes to complete the `(i+1)`-th course.  
+Return the minimum number of months needed to complete all the courses.
+
+```python
+from collections import defaultdict, deque
+
+def solution(n, relations, time):
+    graph = defaultdict(list)
+    indegree = [0] * (n + 1)
+    for u, v in relations:
+        graph[u].append(v)
+        indegree[v] += 1
+
+    # earliest start time for each course
+    start = [0] * (n + 1)
+    queue = deque()
+    for i in range(1, n + 1):
+        if indegree[i] == 0:
+            queue.append(i)
+
+    while queue:
+        node = queue.popleft()
+        for nei in graph[node]:
+            start[nei] = max(start[nei], start[node] + time[node - 1])
+            indegree[nei] -= 1
+            if indegree[nei] == 0:
+                queue.append(nei)
+
+    return max(start[i] + time[i - 1] for i in range(1, n + 1))
+```

@@ -1,0 +1,32 @@
+TASK NAME: isValidParentheses
+TASK ID: is_valid_parentheses
+DESCRIPTION:
+Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
+An input string is valid if:
+1. Open brackets must be closed by the same type of brackets.
+2. Open brackets must be closed in the correct order.
+3. Every close bracket has a corresponding open bracket of the same type.
+
+Input/Output:
+[input] string s
+A string consisting of parentheses only.
+Constraints: 1 <= s.length <= 10^3.
+
+[output] boolean
+True if the input string is valid, false otherwise.
+
+Example 1:
+For s = "()", the output should be true.
+Explanation: The parentheses are correctly matched and ordered.
+
+Example 2:
+For s = "()[]{}", the output should be true.
+Explanation: All types of brackets are correctly matched and ordered.
+
+Example 3:
+For s = "(]", the output should be false.
+Explanation: An open parenthesis is closed by a square bracket, which is incorrect.
+
+Example 4:
+For s = "([)]", the output should be false.
+Explanation: The brackets are not closed in the correct order.

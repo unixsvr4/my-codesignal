@@ -1,0 +1,15 @@
+TASK NAME: Longest Digits Prefix
+DESCRIPTION:
+Given a string, return the longest prefix that consists only of digits.  
+If the string does not start with a digit, return an empty string.
+
+```python
+def solution(inputString):
+    result = []
+    for char in inputString:
+        if char.isdigit():
+            result.append(char)
+        else:
+            break
+    return ''.join(result)
+```

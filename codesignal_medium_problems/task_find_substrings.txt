@@ -1,0 +1,36 @@
+TASK NAME: Find Substrings
+DESCRIPTION:
+Given a list of words and a list of parts (substrings),  
+return a new list of words where each word is surrounded by square brackets  
+`[]` around the first occurrence of any part that appears in it.  
+If multiple parts match, choose the longest one; if still tied, choose the leftmost.
+
+```python
+def solution(words, parts):
+    parts = set(parts)
+    max_len = max(len(p) for p in parts) if parts else 0
+    result = []
+
+    for word in words:
+        best = None
+        best_len = 0
+        best_pos = len(word)
+
+        for length in range(max_len, 0, -1):
+            for i in range(len(word) - length + 1):
+                substr = word[i:i+length]
+                if substr in parts:
+                    if length > best_len or (length == best_len and i < best_pos):
+                        best = substr
+                        best_len = length
+                        best_pos = i
+            if best:
+                break
+
+        if best:
+            i = best_pos
+            word = word[:i] + '[' + best + ']' + word[i+best_len:]
+        result.append(word)
+
+    return result
+```
