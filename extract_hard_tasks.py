@@ -2,7 +2,7 @@ import os
 import re
 
 def extract_all_tasks():
-    input_dir = "my-codesignal"
+    input_dir = "my-codesignal-problems"
     output_dir = "codesignal_hard_problems"
     os.makedirs(output_dir, exist_ok=True)
     
